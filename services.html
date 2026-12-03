@@ -41,7 +41,10 @@ button { font-family:inherit; cursor:pointer; border:none; background:none; colo
 nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:0 40px; height:66px; border-bottom:1px solid transparent; transition:background .3s,border-color .3s,backdrop-filter .3s; }
 nav.scrolled, nav.solid { background:rgba(8,8,7,0.82); border-bottom-color:var(--border); backdrop-filter:blur(18px); }
 .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:18px; letter-spacing:0.05em; text-transform:uppercase; display:flex; align-items:center; gap:9px; }
-.nav-logo span { color:var(--accent); }
+.nav-logo .wm { color:var(--white); transition:text-shadow .3s ease; }
+.nav-logo .wm span { color:var(--accent); display:inline-block; transition:transform .4s cubic-bezier(.2,1.5,.4,1), text-shadow .4s ease; }
+.nav-logo:hover .wm { text-shadow:0 0 22px rgba(246,244,238,0.22); }
+.nav-logo:hover .wm span { transform:scale(1.6) translateY(-2px); text-shadow:0 0 16px rgba(245,147,10,0.95); }
 .nav-logo .dot { width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 12px var(--accent); animation:pulse 2.4s ease infinite; }
 .nav-links { display:flex; align-items:center; gap:30px; list-style:none; }
 .nav-links a { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted-2); transition:color .2s; position:relative; }
@@ -530,7 +533,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
 <body>
 
 <nav id="nav" class="solid">
-  <a href="index.html" class="nav-logo"><span class="dot"></span><span class="wm">EVRO<span>N</span></span></a>
+  <a href="index.html" class="nav-logo"><span class="wm">EVRON<span>.</span></span></a>
   <ul class="nav-links" id="navLinks">
     <li class="nav-dd"><a href="services.html" class="active">Services</a>
       <div class="nav-dd-menu">
@@ -656,7 +659,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
 <footer>
   <div class="footer-inner">
     <div>
-      <div class="footer-logo">EVRO<span>N</span></div>
+      <div class="footer-logo">EVRON<span>.</span></div>
       <p class="footer-tag">Revenue Engineering for B2B SaaS. Diagnose the constraint, fix the system, scale the revenue.</p>
       <div class="footer-social">
         <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 18.34V9.99H5.67v8.35h2.67zM7 8.8a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1zm11.34 9.54v-4.93c0-2.55-1.36-3.74-3.18-3.74-1.47 0-2.12.81-2.49 1.38V9.99h-2.67v8.35h2.67v-4.66c0-.25.02-.49.09-.67.2-.49.65-1 1.4-1 .98 0 1.38.75 1.38 1.85v4.48h2.67z"/></svg></a>
