@@ -812,6 +812,7 @@ if (qbody) {
           '</form>' +
           '<div class="q-thanks" id="qthanks">Got it. Your full breakdown will be in your inbox within one business day.</div>' +
         '</div>' +
+        '<p style="margin:18px 0 0;font-size:12px;color:var(--muted-2)">Want to talk it through? <a href="https://calendly.com/sales-evron/strategy" target="_blank" rel="noopener" style="color:var(--accent)">Book a strategy call</a></p>' +
         '<button class="q-restart" id="qrestart">↺ Retake the diagnostic</button>' +
       '</div>';
     document.getElementById('qrestart').addEventListener('click', () => { qIndex = 0; for (const k in scores) delete scores[k]; answers.length = 0; renderQuestion(); });
@@ -850,11 +851,13 @@ if (scForm) {
       newsletter_source: f.nl.checked ? 'strategy_call_form' : undefined
     }, { subscribe: f.nl.checked })
       .then(() => {
-        const mtg = window.EVRON_HS.meetingsUrl;
+        const base = window.EVRON_HS.meetingsUrl;
+        const mtg = base ? base + '?name=' + encodeURIComponent(f.firstname.value + ' ' + f.lastname.value) + '&email=' + encodeURIComponent(f.email.value) : '';
         scForm.querySelectorAll('label,.sc-row,button').forEach(el => el.style.display = 'none');
         msg.innerHTML = mtg
-          ? 'Got it. <a href="' + mtg + '" target="_blank" rel="noopener">Pick a time on the calendar</a> and you are booked.'
+          ? 'Got it. Last step: <a href="' + mtg + '" target="_blank" rel="noopener">pick a time on the calendar</a>. Opening it for you now.'
           : 'Got it. We will email you within one business day to lock in a time.';
+        if (mtg) { const w = window.open(mtg, '_blank', 'noopener'); if (!w) location.href = mtg; }
         msg.style.display = 'block';
       })
       .catch(() => {

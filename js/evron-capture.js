@@ -12,7 +12,7 @@ window.EVRON_HS = {
     quiz:         '5e737572-8b2b-4884-af55-6f85c1be848e'
   },
   // HubSpot Meetings link shown after someone requests a strategy call
-  meetingsUrl: '',
+  meetingsUrl: 'https://calendly.com/sales-evron/strategy',
   // Optional: subscription type ID for the newsletter (Settings > Marketing > Email > Subscriptions)
   newsletterSubscriptionTypeId: null
 };
