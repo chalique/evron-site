@@ -855,9 +855,9 @@ if (scForm) {
         const mtg = base ? base + '?name=' + encodeURIComponent(f.firstname.value + ' ' + f.lastname.value) + '&email=' + encodeURIComponent(f.email.value) : '';
         scForm.querySelectorAll('label,.sc-row,button').forEach(el => el.style.display = 'none');
         msg.innerHTML = mtg
-          ? 'Got it. Last step: <a href="' + mtg + '" target="_blank" rel="noopener">pick a time on the calendar</a>. Opening it for you now.'
+          ? 'Got it. Last step: <a href="' + mtg + '">pick a time on the calendar</a>. Taking you there now.'
           : 'Got it. We will email you within one business day to lock in a time.';
-        if (mtg) { const w = window.open(mtg, '_blank', 'noopener'); if (!w) location.href = mtg; }
+        if (mtg) setTimeout(() => { location.href = mtg; }, 1500);
         msg.style.display = 'block';
       })
       .catch(() => {
