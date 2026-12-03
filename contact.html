@@ -168,6 +168,19 @@ nav.scrolled, nav.solid { background:rgba(8,8,7,0.82); border-bottom-color:var(-
 .q-result .rdesc { font-size:14px; color:var(--muted-2); line-height:1.9; max-width:460px; margin:0 auto 36px; }
 .q-capture { border-top:1px solid var(--border); padding-top:32px; max-width:440px; margin:0 auto; }
 .q-capture p { font-size:12px; color:var(--muted-2); line-height:1.7; margin-bottom:18px; }
+.sc-form { margin:36px 0 28px; padding:28px; background:var(--surface); border:1px solid var(--border-2); display:flex; flex-direction:column; gap:14px; }
+.sc-head { font-family:'Syne',sans-serif; font-weight:800; font-size:18px; color:var(--white); margin-bottom:4px; }
+.sc-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.sc-form label { display:flex; flex-direction:column; gap:6px; font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted-2); }
+.sc-form input, .sc-form select, .sc-form textarea { background:var(--bg-2); border:1px solid var(--border-2); color:var(--white); padding:12px 14px; font-family:'DM Mono',monospace; font-size:13px; letter-spacing:0; text-transform:none; resize:vertical; }
+.sc-form input:focus, .sc-form select:focus, .sc-form textarea:focus { outline:none; border-color:var(--accent); }
+.sc-form .sc-check { flex-direction:row; align-items:center; gap:10px; font-size:11px; letter-spacing:0.05em; text-transform:none; }
+.sc-form .sc-check input { width:auto; padding:0; }
+.sc-form button { background:var(--accent); color:var(--bg); font-family:'Syne',sans-serif; font-weight:700; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; padding:15px 22px; border:0; cursor:pointer; transition:background .2s; }
+.sc-form button:hover { background:var(--accent-2); }
+.sc-msg { font-size:12px; color:var(--muted-2); line-height:1.8; display:none; }
+.sc-msg a { color:var(--accent); }
+@media (max-width:640px){ .sc-row{grid-template-columns:1fr} }
 .q-form { display:flex; gap:8px; }
 .q-form input { flex:1; background:var(--bg-2); border:1px solid var(--border-2); color:var(--white); padding:14px 16px; font-family:'DM Mono',monospace; font-size:13px; transition:border-color .2s; }
 .q-form input:focus { outline:none; border-color:var(--accent); }
@@ -526,6 +539,9 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
 }
 
 </style>
+<!-- HubSpot tracking (portal 248238676) -->
+<script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/248238676.js"></script>
+<script defer src="js/evron-capture.js"></script>
 </head>
 <body>
 <nav id="nav" class="solid">
@@ -574,6 +590,32 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
         <div class="contact-point"><div class="cpn">2</div><div><h4>We name your primary constraint</h4><p>You'll leave with a clear hypothesis on the one thing limiting growth right now, and why more budget won't fix it.</p></div></div>
         <div class="contact-point"><div class="cpn">3</div><div><h4>We tell you if we can help</h4><p>If you're a fit, we'll show you exactly what an engagement looks like. If you're not, we'll tell you that too, and point you somewhere better.</p></div></div>
       </div>
+      <form class="sc-form" id="scForm" novalidate>
+        <div class="sc-head">Book a strategy call</div>
+        <div class="sc-row">
+          <label>First name<input name="firstname" required autocomplete="given-name"></label>
+          <label>Last name<input name="lastname" required autocomplete="family-name"></label>
+        </div>
+        <label>Work email<input type="email" name="email" required autocomplete="email"></label>
+        <div class="sc-row">
+          <label>Company<input name="company" required autocomplete="organization"></label>
+          <label>Website<input name="website" placeholder="company.com" autocomplete="url"></label>
+        </div>
+        <label>Annual recurring revenue
+          <select name="arr_band" required>
+            <option value="">Select a range</option>
+            <option value="under_3m">Under $3M</option>
+            <option value="3m_10m">$3M to $10M</option>
+            <option value="10m_30m">$10M to $30M</option>
+            <option value="30m_50m">$30M to $50M</option>
+            <option value="50m_plus">$50M+</option>
+          </select>
+        </label>
+        <label>How did you first hear about us?<textarea name="self_reported_source_raw" rows="2" required></textarea></label>
+        <label class="sc-check"><input type="checkbox" name="nl"> Send me the Evron newsletter</label>
+        <button type="submit">Request a call</button>
+        <div class="sc-msg" id="scMsg"></div>
+      </form>
       <div class="contact-direct">
         <p style="font-size:12px;color:var(--muted-2);line-height:1.8;">Prefer email? Reach the team directly at <a href="mailto:hello@evron.marketing">hello@evron.marketing</a>. Based in Austin, TX, working with B2B SaaS everywhere.</p>
       </div>
@@ -724,6 +766,7 @@ if (qbody) {
   };
   let qIndex = 0;
   const scores = {};
+  const answers = [];
   const qbar = document.getElementById('qbar');
   const qcount = document.getElementById('qcount');
 
@@ -742,12 +785,13 @@ if (qbody) {
     qbody.querySelectorAll('.q-opt').forEach(btn => {
       btn.addEventListener('click', () => {
         scores[btn.dataset.c] = (scores[btn.dataset.c] || 0) + 1;
+        answers[qIndex] = btn.textContent.slice(1);
         qIndex++;
         if (qIndex < QUESTIONS.length) renderQuestion(); else renderResult();
       });
     });
     const back = document.getElementById('qback');
-    if (back) back.addEventListener('click', () => { qIndex--; renderQuestion(); });
+    if (back) back.addEventListener('click', () => { qIndex--; const prev = QUESTIONS[qIndex].opts.find(o => o.t === answers[qIndex]); if (prev) scores[prev.c]--; answers.length = qIndex; renderQuestion(); });
   }
   function renderResult() {
     qbar.style.width = '100%'; qcount.textContent = 'RESULT';
@@ -761,28 +805,64 @@ if (qbody) {
         '<div class="rname">' + r.name + '</div>' +
         '<div class="rdesc">' + r.desc + '</div>' +
         '<div class="q-capture">' +
-          '<p>Want the full breakdown? We will run a free 45-minute diagnostic on your actual funnel and confirm whether ' + r.name.toLowerCase() + ' is really your bottleneck.</p>' +
-          '<form class="q-form" id="qform" action="https://formspree.io/f/your-form-id" method="POST">' +
-            '<input type="hidden" name="constraint" value="' + r.name + '">' +
-            '<input type="email" name="email" placeholder="you@company.com" required>' +
-            '<button type="submit">Get my diagnostic</button>' +
+          '<p>Want the full breakdown on ' + r.name.toLowerCase() + '? Drop your work email and we will send it, along with the Evron newsletter.</p>' +
+          '<form class="q-form" id="qform">' +
+                        '<input type="email" name="email" placeholder="you@company.com" required>' +
+            '<button type="submit">Send my breakdown</button>' +
           '</form>' +
-          '<div class="q-thanks" id="qthanks">Got it. We will be in touch within one business day.</div>' +
+          '<div class="q-thanks" id="qthanks">Got it. Your full breakdown will be in your inbox within one business day.</div>' +
         '</div>' +
         '<button class="q-restart" id="qrestart">↺ Retake the diagnostic</button>' +
       '</div>';
-    document.getElementById('qrestart').addEventListener('click', () => { qIndex = 0; for (const k in scores) delete scores[k]; renderQuestion(); });
+    document.getElementById('qrestart').addEventListener('click', () => { qIndex = 0; for (const k in scores) delete scores[k]; answers.length = 0; renderQuestion(); });
     const form = document.getElementById('qform');
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const action = form.getAttribute('action');
-      if (action.includes('your-form-id')) { form.style.display='none'; document.getElementById('qthanks').style.display='block'; return; }
-      fetch(action, { method:'POST', body:new FormData(form), headers:{ 'Accept':'application/json' } })
-        .then(() => { form.style.display='none'; document.getElementById('qthanks').style.display='block'; })
-        .catch(() => { form.style.display='none'; document.getElementById('qthanks').style.display='block'; });
+      const thanks = document.getElementById('qthanks');
+      const btn = form.querySelector('button'); btn.disabled = true;
+      window.evronSubmit('quiz', {
+        email: form.email.value,
+        quiz_primary_constraint: top,
+        quiz_answers: answers.map((a, i) => (i + 1) + '. ' + QUESTIONS[i].q + ' → ' + a).join('\n'),
+        newsletter_source: 'quiz'
+      }, { subscribe: true })
+        .then(() => { form.style.display='none'; thanks.style.display='block'; })
+        .catch(() => { btn.disabled = false; thanks.innerHTML = 'That didn\'t go through. Email <a href="mailto:hello@evron.marketing">hello@evron.marketing</a> and we\'ll get you the breakdown.'; thanks.style.display='block'; });
     });
   }
   renderQuestion();
+}
+
+/* ===== STRATEGY CALL FORM -> HubSpot ===== */
+const scForm = document.getElementById('scForm');
+if (scForm) {
+  scForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('scMsg');
+    if (!scForm.checkValidity()) { scForm.reportValidity(); return; }
+    const f = scForm.elements, btn = scForm.querySelector('button[type=submit]');
+    btn.disabled = true;
+    window.evronSubmit('strategyCall', {
+      firstname: f.firstname.value, lastname: f.lastname.value, email: f.email.value,
+      company: f.company.value, website: f.website.value,
+      'company.arr_band': f.arr_band.value,
+      self_reported_source_raw: f.self_reported_source_raw.value,
+      newsletter_source: f.nl.checked ? 'strategy_call_form' : undefined
+    }, { subscribe: f.nl.checked })
+      .then(() => {
+        const mtg = window.EVRON_HS.meetingsUrl;
+        scForm.querySelectorAll('label,.sc-row,button').forEach(el => el.style.display = 'none');
+        msg.innerHTML = mtg
+          ? 'Got it. <a href="' + mtg + '" target="_blank" rel="noopener">Pick a time on the calendar</a> and you are booked.'
+          : 'Got it. We will email you within one business day to lock in a time.';
+        msg.style.display = 'block';
+      })
+      .catch(() => {
+        btn.disabled = false;
+        msg.innerHTML = 'That did not go through. Email <a href="mailto:hello@evron.marketing">hello@evron.marketing</a> and we will set it up.';
+        msg.style.display = 'block';
+      });
+  });
 }
 
 </script>
