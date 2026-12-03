@@ -7,9 +7,9 @@ window.EVRON_HS = {
   endpoint: 'https://api.hsforms.com/submissions/v3/integration/submit/',
   // Paste each form's ID from HubSpot (Marketing > Forms > form > Share / embed code)
   forms: {
-    strategyCall: 'REPLACE_STRATEGY_CALL_FORM_ID',
-    newsletter:   'REPLACE_NEWSLETTER_FORM_ID',
-    quiz:         'REPLACE_QUIZ_FORM_ID'
+    strategyCall: '609079cc-bc39-435c-94e2-09f83a127a23',
+    newsletter:   '2c6e3cba-086a-49f8-878e-3844f6847018',
+    quiz:         '5e737572-8b2b-4884-af55-6f85c1be848e'
   },
   // HubSpot Meetings link shown after someone requests a strategy call
   meetingsUrl: '',

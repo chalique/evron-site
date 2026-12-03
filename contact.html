@@ -844,7 +844,7 @@ if (scForm) {
     btn.disabled = true;
     window.evronSubmit('strategyCall', {
       firstname: f.firstname.value, lastname: f.lastname.value, email: f.email.value,
-      company: f.company.value, website: f.website.value,
+      'company.name': f.company.value, 'company.domain': f.website.value.replace(/^https?:\/\//,'').replace(/\/.*$/,''),
       'company.arr_band': f.arr_band.value,
       self_reported_source_raw: f.self_reported_source_raw.value,
       newsletter_source: f.nl.checked ? 'strategy_call_form' : undefined
