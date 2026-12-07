@@ -539,6 +539,118 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
   .footer-inner { grid-template-columns:1fr; }
 }
 
+/* ===== HOME v2: brand-kit layout ===== */
+.hx { position:relative; }
+.hx-lines { position:absolute; inset:0; pointer-events:none; z-index:0; }
+.hx-lines i { position:absolute; top:0; bottom:0; width:1px; background:rgba(36,35,24,0.55); }
+.hx-lines i:nth-child(1){left:25%} .hx-lines i:nth-child(2){left:50%} .hx-lines i:nth-child(3){left:75%}
+.hx-wrap { max-width:var(--maxw); margin:0 auto; position:relative; }
+.pd { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); animation:hxpulse 2.4s ease infinite; flex-shrink:0; }
+@keyframes hxpulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+.hx-eye { display:inline-flex; align-items:center; gap:10px; font-size:10px; letter-spacing:.26em; text-transform:uppercase; color:var(--muted-2); margin-bottom:24px; }
+.hx-eye b { color:var(--accent); font-weight:500; }
+.hx-h2 { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(32px,4.2vw,54px); line-height:1.02; letter-spacing:-.025em; }
+.hx-h2 .mu, .hx-h1 .mu { color:var(--muted); }
+.hx-lead { font-size:14px; color:var(--muted-2); line-height:1.9; max-width:470px; margin-top:22px; }
+.hx-sec { position:relative; z-index:1; padding:120px 40px; border-top:1px solid var(--border); }
+/* hero */
+.hx-hero { position:relative; z-index:1; padding:150px 40px 80px; overflow:hidden; }
+.hx-hero-glow { position:absolute; width:780px; height:780px; right:-180px; top:-240px; border-radius:50%; background:radial-gradient(circle,rgba(245,147,10,.13),transparent 62%); pointer-events:none; }
+.hx-hero-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:64px; align-items:center; max-width:var(--maxw); margin:0 auto; position:relative; }
+.hx-tag { display:inline-flex; align-items:center; gap:10px; padding:7px 14px; border:1px solid var(--border-2); border-radius:4px; font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted-2); margin-bottom:30px; }
+.hx-h1 { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(46px,6.2vw,88px); line-height:.96; letter-spacing:-.035em; }
+.hx-h1 .it { font-size:1.08em; letter-spacing:-.01em; }
+.hx-sub { font-size:15px; color:var(--muted-2); line-height:1.9; max-width:500px; margin:28px 0 36px; }
+.hx-actions { display:flex; gap:12px; flex-wrap:wrap; }
+/* diagnostic panel */
+.hx-diag { background:var(--surface); border:1px solid var(--border-2); border-radius:4px; padding:24px 26px 22px; position:relative; }
+.hx-diag-top { display:flex; justify-content:space-between; align-items:center; font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted-2); padding-bottom:16px; border-bottom:1px solid var(--border); }
+.hx-diag-top > span:first-child { display:inline-flex; align-items:center; gap:10px; }
+.hx-chip { border:1px solid var(--border-2); border-radius:4px; padding:4px 8px; color:var(--muted); font-size:9px; letter-spacing:.16em; }
+.hx-bracket { display:grid; grid-template-columns:104px 1fr 54px; gap:14px; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); padding:14px 0 4px; }
+.hx-bracket span:nth-child(2) { display:flex; justify-content:space-between; }
+.hx-row { display:grid; grid-template-columns:104px 1fr 54px; gap:14px; align-items:center; padding:13px 0; border-bottom:1px solid var(--border); }
+.hx-row .st { font-size:11px; color:var(--muted-2); }
+.hx-row .val { font-family:'Syne',sans-serif; font-weight:700; font-size:15px; text-align:right; }
+.hx-track { position:relative; height:6px; background:var(--surface-3); border-radius:2px; }
+.hx-fill { position:absolute; left:0; top:0; bottom:0; background:#6E6A5E; border-radius:2px; transform-origin:left; animation:hxgrow 1.3s cubic-bezier(.2,.7,.2,1) both; }
+.hx-bench { position:absolute; top:-5px; bottom:-5px; width:1px; left:83.3%; background:var(--white); opacity:.45; }
+.hx-row.bad { background:linear-gradient(90deg,rgba(255,77,77,.07),transparent 80%); }
+.hx-row.bad .st, .hx-row.bad .val { color:#FF4D4D; }
+.hx-row.bad .hx-fill { background:#FF4D4D; box-shadow:0 0 12px rgba(255,77,77,.55); }
+.hx-legend { display:flex; gap:18px; font-size:10px; color:var(--muted); padding-top:12px; }
+.hx-legend i { display:inline-block; width:10px; height:1px; background:var(--white); opacity:.5; vertical-align:middle; margin-right:6px; }
+.hx-legend b { display:inline-block; width:8px; height:8px; border-radius:2px; background:#FF4D4D; vertical-align:middle; margin-right:6px; font-weight:400; }
+.hx-dfoot { margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--border); border:1px solid var(--border); border-radius:4px; overflow:hidden; }
+.hx-dfoot > div { background:var(--bg-2); padding:14px 16px; }
+.hx-dfoot .k { font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+.hx-dfoot .v { font-family:'Syne',sans-serif; font-weight:700; font-size:14px; }
+.hx-dfoot .red { color:#FF4D4D; } .hx-dfoot .org { color:var(--accent); }
+@keyframes hxgrow { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+/* proof band */
+.hx-proof { position:relative; z-index:1; padding:0 40px 110px; }
+.hx-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--border); border:1px solid var(--border); border-radius:4px; overflow:hidden; }
+.hx-stat { background:var(--bg-2); padding:30px 28px; }
+.hx-stat .n { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(34px,3.6vw,48px); color:var(--accent); text-shadow:0 0 30px rgba(245,147,10,.4); letter-spacing:-.02em; line-height:1; }
+.hx-stat .c { font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted-2); margin-top:12px; line-height:1.6; }
+.hx-logos { margin-top:18px; display:flex; border:1px solid var(--border); border-radius:4px; background:var(--bg-2); overflow:hidden; }
+.hx-logos-lbl { flex:0 0 190px; padding:22px 24px; font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); border-right:1px solid var(--border); display:flex; align-items:center; line-height:1.6; }
+.hx-logo-row { flex:1; display:grid; grid-template-columns:repeat(8,1fr); }
+.hx-logo-row span { display:flex; align-items:center; justify-content:center; padding:24px 8px; font-family:'Syne',sans-serif; font-weight:800; font-size:15px; color:var(--muted-2); border-right:1px solid var(--border); transition:color .2s; white-space:nowrap; }
+.hx-logo-row span:last-child { border-right:none; }
+.hx-logo-row span:hover { color:var(--white); }
+.hx-logo-row .mono { font-family:'DM Mono',monospace; font-weight:500; font-size:13px; }
+.hx-logo-row .se { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--accent); margin-right:4px; font-size:17px; }
+/* 01 problem */
+.hx-split { display:grid; grid-template-columns:.9fr 1.1fr; gap:64px; align-items:start; }
+.hx-split-l { position:sticky; top:110px; }
+.hx-cards { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--border); border:1px solid var(--border); border-radius:4px; overflow:hidden; }
+.hx-card { background:var(--bg-2); padding:32px 28px; transition:background .25s; }
+.hx-card:hover { background:var(--surface-2); }
+.hx-card .no { font-size:10px; letter-spacing:.2em; color:var(--accent); margin-bottom:22px; }
+.hx-card h3 { font-family:'Syne',sans-serif; font-weight:700; font-size:18px; letter-spacing:-.01em; margin-bottom:12px; line-height:1.25; }
+.hx-card p { font-size:12px; color:var(--muted-2); line-height:1.85; }
+/* 02 engine */
+.hx-head { display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:end; margin-bottom:56px; }
+.hx-head .hx-lead { margin-top:0; }
+.hx-loop { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--border); border:1px solid var(--border); border-radius:4px; overflow:hidden; }
+.hx-step { background:var(--bg-2); padding:30px 26px 34px; }
+.hx-step .sn { display:flex; align-items:center; gap:10px; font-size:10px; letter-spacing:.2em; color:var(--muted); margin-bottom:26px; }
+.hx-step .sn i { flex:1; height:1px; background:linear-gradient(90deg,var(--accent),transparent); opacity:.55; }
+.hx-step h3 { font-family:'Syne',sans-serif; font-weight:800; font-size:24px; letter-spacing:-.02em; margin-bottom:12px; }
+.hx-step p { font-size:12px; color:var(--muted-2); line-height:1.85; }
+.hx-step.on h3 { color:var(--accent); }
+.hx-cta-row { display:flex; justify-content:space-between; align-items:center; gap:24px; margin-top:24px; flex-wrap:wrap; }
+.hx-cats { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.hx-cats .lbl { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-right:8px; }
+.hx-cats .c { font-size:11px; color:var(--muted-2); border:1px solid var(--border-2); border-radius:4px; padding:7px 12px; }
+.hx-more { display:inline-flex; gap:8px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+.hx-more:hover { color:var(--accent-2); }
+/* 05 close */
+.hx-close { overflow:hidden; }
+.hx-close-glow { position:absolute; width:700px; height:700px; left:50%; top:50%; transform:translate(-30%,-50%); border-radius:50%; background:radial-gradient(circle,rgba(245,147,10,.10),transparent 62%); pointer-events:none; }
+.hx-close-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:64px; align-items:center; }
+.hx-price { background:var(--surface); border:1px solid var(--border-2); border-radius:4px; padding:36px 34px; }
+.hx-price .hx-eye { margin-bottom:26px; }
+.hx-price .k { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+.hx-price .big { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(46px,5vw,64px); line-height:.95; letter-spacing:-.02em; color:var(--white); white-space:nowrap; }
+.hx-price .big span { font-family:'DM Mono',monospace; font-weight:400; font-size:16px; letter-spacing:0; color:var(--accent); }
+.hx-price p { font-size:13px; color:var(--muted-2); line-height:1.85; margin:20px 0 26px; }
+@media (max-width:980px){
+  .hx-lines{display:none}
+  .hx-hero{padding:120px 20px 64px} .hx-hero-grid{grid-template-columns:1fr;gap:44px}
+  .hx-proof{padding:0 20px 80px} .hx-stats{grid-template-columns:repeat(2,1fr)}
+  .hx-logos{flex-direction:column} .hx-logos-lbl{flex:none;border-right:none;border-bottom:1px solid var(--border);padding:14px 18px}
+  .hx-logo-row{grid-template-columns:repeat(4,1fr)} .hx-logo-row span{border-bottom:1px solid var(--border);padding:18px 6px}
+  .hx-logo-row span:nth-child(4n){border-right:none}
+  .hx-sec{padding:80px 20px} .hx-split,.hx-head,.hx-close-grid{grid-template-columns:1fr;gap:32px} .hx-split-l{position:static}
+  .hx-loop{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .hx-cards,.hx-loop{grid-template-columns:1fr}
+  .hx-logo-row{grid-template-columns:repeat(2,1fr)} .hx-logo-row span:nth-child(2n){border-right:none} .hx-logo-row span:nth-child(4n){border-right:none}
+  .hx-row,.hx-bracket{grid-template-columns:84px 1fr 44px;gap:10px} .hx-diag{padding:20px 16px} .hx-stat{padding:24px 18px}
+}
 </style>
 <!-- HubSpot tracking (portal 248238676) -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/248238676.js"></script>
@@ -575,44 +687,53 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
   <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
 </nav>
 
+<main class="hx">
+<div class="hx-lines"><i></i><i></i><i></i></div>
+
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-grid"></div>
-  <div class="hero-spot"></div>
-  <div class="hero-inner">
-    <div class="hero-tag"><span class="dot"></span>Revenue Engineering for B2B SaaS</div>
-    <h1 class="hero-h1">
-      <span class="line"><span>Fix the <span class="it">constraint.</span></span></span>
-      <span class="line"><span>Scale the</span></span>
-      <span class="line"><span class="acc">revenue.</span></span>
-    </h1>
-    <p class="hero-sub">Most B2B SaaS companies don't have a spending problem. They have a system problem. We find the single constraint holding revenue back, rebuild the infrastructure to remove it, then run acquisition at scale. Diagnosis first. Always.</p>
-    <div class="hero-actions">
-      <a href="contact.html" class="btn btn-primary">Book a strategy call <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a href="results.html" class="btn btn-ghost">See the results</a>
+<section class="hx-hero">
+  <div class="hx-hero-glow"></div>
+  <div class="hx-hero-grid">
+    <div class="reveal">
+      <div class="hx-tag"><span class="pd"></span>Revenue Engineering for B2B SaaS</div>
+      <h1 class="hx-h1">Fix the<br><span class="it">constraint.</span><br><span class="mu">Scale the revenue.</span></h1>
+      <p class="hx-sub">Most B2B SaaS companies don't have a spending problem. They have a system problem. We find the one constraint holding revenue back, rebuild the system around it, then scale acquisition.</p>
+      <div class="hx-actions">
+        <a href="contact.html" class="btn btn-primary">Book a strategy call <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="results.html" class="btn btn-ghost">See the results</a>
+      </div>
     </div>
-    <div class="hero-stats">
-      <div class="hstat"><div class="num" data-count="28.75" data-suffix="x">28.75x</div><div class="lbl">pipeline-to-spend<br>HRTech · 90 days</div></div>
-      <div class="hstat"><div class="num" data-count="480" data-prefix="$" data-suffix="k">$480k</div><div class="lbl">pipeline from ABM<br>FinTech / Gaming</div></div>
-      <div class="hstat"><div class="num" data-count="209" data-suffix="%">209%</div><div class="lbl">CAC reduction<br>PropTech</div></div>
-      <div class="hstat"><div class="num" data-count="3" data-suffix="">3</div><div class="lbl">senior operators<br>on every account</div></div>
+    <div class="hx-diag reveal">
+      <div class="hx-diag-top"><span><span class="pd"></span>Funnel diagnostic</span><span class="hx-chip">Illustrative</span></div>
+      <div class="hx-bracket"><span>Stage</span><span><span>Conversion vs benchmark</span></span><span style="text-align:right">Rate</span></div>
+<div class="hx-row"><div class="st">Visitor → Lead</div><div class="hx-track"><div class="hx-fill" style="width:100%;animation-delay:0.00s"></div><div class="hx-bench"></div></div><div class="val">2.4%</div></div>
+<div class="hx-row"><div class="st">Lead → MQL</div><div class="hx-track"><div class="hx-fill" style="width:86%;animation-delay:0.15s"></div><div class="hx-bench"></div></div><div class="val">31%</div></div>
+<div class="hx-row bad"><div class="st">MQL → SQL</div><div class="hx-track"><div class="hx-fill" style="width:30%;animation-delay:0.30s"></div><div class="hx-bench"></div></div><div class="val">9%</div></div>
+<div class="hx-row"><div class="st">SQL → Opp</div><div class="hx-track"><div class="hx-fill" style="width:88%;animation-delay:0.45s"></div><div class="hx-bench"></div></div><div class="val">58%</div></div>
+<div class="hx-row"><div class="st">Opp → Won</div><div class="hx-track"><div class="hx-fill" style="width:92%;animation-delay:0.60s"></div><div class="hx-bench"></div></div><div class="val">22%</div></div>
+      <div class="hx-legend"><span><i></i>Benchmark</span><span><b></b>Primary constraint</span></div>
+      <div class="hx-dfoot">
+        <div><div class="k">Constraint found</div><div class="v red">Qualification</div></div>
+        <div><div class="k">The patch</div><div class="v org">Fix the system, then spend</div></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- CLIENT LOGO WALL (light) -->
-<section class="clients-light">
-  <div class="wrap">
-    <p class="cl-label">Revenue engineered for B2B SaaS operators</p>
-    <div class="logo-wall">
-      <span class="lw">WOLF</span>
-      <span class="lw mono">home365</span>
-      <span class="lw"><span class="se">flo</span>Recruit</span>
-      <span class="lw mono">JourneyFoods</span>
-      <span class="lw">gather</span>
-      <span class="lw">COTU</span>
-      <span class="lw mono">Iconic Air</span>
-      <span class="lw">CPI</span>
+<!-- PROOF -->
+<section class="hx-proof">
+  <div class="hx-wrap">
+    <div class="hx-stats reveal">
+      <div class="hx-stat"><div class="n" data-count="28.75" data-suffix="x">28.75x</div><div class="c">pipeline-to-spend<br>HRTech · 90 days</div></div>
+      <div class="hx-stat"><div class="n" data-count="480" data-prefix="$" data-suffix="k">$480k</div><div class="c">pipeline from ABM<br>FinTech / Gaming</div></div>
+      <div class="hx-stat"><div class="n" data-count="209" data-suffix="%">209%</div><div class="c">CAC reduction<br>PropTech</div></div>
+      <div class="hx-stat"><div class="n" data-count="3" data-suffix="">3</div><div class="c">senior operators<br>on every account</div></div>
+    </div>
+    <div class="hx-logos reveal">
+      <div class="hx-logos-lbl">Revenue engineered for</div>
+      <div class="hx-logo-row">
+        <span>WOLF</span><span class="mono">home365</span><span><span class="se">flo</span>Recruit</span><span class="mono">JourneyFoods</span><span>gather</span><span>COTU</span><span class="mono">Iconic Air</span><span>CPI</span>
+      </div>
     </div>
   </div>
 </section>
@@ -623,56 +744,60 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
   <div class="wrap">
     <div class="thesis-kicker">The truth nobody sells you</div>
     <h2 class="thesis-statement">More <span class="strike">leads</span> won't<br>fix <span class="it">broken</span> revenue.</h2>
-    <p class="thesis-body">Pour more budget into a funnel that doesn't convert and you just pay more for the same result. The leak isn't at the top. It's somewhere downstream, hidden in a system nobody diagnosed. <strong>We find it before we spend a dollar of your money.</strong></p>
+    <p class="thesis-body">Pour more budget into a funnel that doesn't convert and you just pay more for the same result. The constraint isn't at the top. It's somewhere downstream, hidden in a system nobody diagnosed. <strong>We find it before we spend a dollar of your money.</strong></p>
   </div>
 </section>
 
-<!-- PROBLEM -->
-<section class="section">
-  <div class="section-head reveal">
-    <div class="eyebrow">The real problem</div>
-    <h2 class="section-title">You don't have a<br><span class="it">budget problem.</span></h2>
-    <p class="section-desc">You have a system with a hidden constraint. Most agencies run the same playbook on every account. We don't touch paid media until we know what's actually blocking revenue.</p>
-  </div>
-  <div class="wrap">
-    <div class="grid-2 reveal">
-      <div class="cardx"><div class="pn">01</div><h3>Agencies skip the diagnosis</h3><p>Most teams jump straight to running ads. No audit, no constraint mapping, no infrastructure check. They optimize what's visible and ignore what's broken underneath.</p></div>
-      <div class="cardx"><div class="pn">02</div><h3>MQLs aren't revenue</h3><p>If your pipeline isn't closing, pumping more leads into a broken funnel just raises your cost per nothing. The leak is downstream, not at the top.</p></div>
-      <div class="cardx"><div class="pn">03</div><h3>RevOps and marketing run separate plays</h3><p>When GTM strategy, CRM infrastructure, and paid execution aren't aligned, data doesn't flow, attribution lies, and nobody knows what's working.</p></div>
-      <div class="cardx"><div class="pn">04</div><h3>You can't scale a broken system</h3><p>More budget amplifies the existing problem. Until the constraint is identified and removed, you're pouring fuel into a clogged engine.</p></div>
+<!-- 01 PROBLEM -->
+<section class="hx-sec">
+  <div class="hx-wrap hx-split">
+    <div class="hx-split-l reveal">
+      <div class="hx-eye"><span class="pd"></span><b>01</b> / the problem</div>
+      <h2 class="hx-h2">You don't have a<br><span class="it">budget problem.</span></h2>
+      <p class="hx-lead">You have a system with a hidden constraint. Most agencies run the same playbook on every account. We don't touch paid media until we know what's actually blocking revenue.</p>
+    </div>
+    <div class="hx-cards reveal">
+      <div class="hx-card"><div class="no">01</div><h3>Agencies skip the diagnosis</h3><p>Most teams jump straight to running ads. No audit, no constraint mapping, no infrastructure check. They optimize what's visible and ignore what's broken underneath.</p></div>
+      <div class="hx-card"><div class="no">02</div><h3>MQLs aren't revenue</h3><p>If your pipeline isn't closing, pumping more leads into the funnel just raises your cost per nothing. The constraint is downstream, not at the top.</p></div>
+      <div class="hx-card"><div class="no">03</div><h3>RevOps and marketing run separate plays</h3><p>When GTM strategy, CRM infrastructure, and paid execution aren't aligned, data doesn't flow, attribution lies, and nobody knows what's working.</p></div>
+      <div class="hx-card"><div class="no">04</div><h3>You can't scale a broken system</h3><p>More budget amplifies the existing problem. Until the constraint is found and removed, you're pouring fuel into a clogged engine.</p></div>
     </div>
   </div>
 </section>
 
-<!-- CONSTRAINT ENGINE -->
-<section class="section alt">
-  <div class="section-head center reveal">
-    <div class="eyebrow">Growth Constraint Engine</div>
-    <h2 class="section-title">Seven categories.<br><span class="it">One primary constraint.</span></h2>
-    <p class="section-desc">Every engagement runs through a structured diagnostic. We identify which of these seven is the bottleneck, then fix that one first.</p>
-  </div>
-  <div class="wrap">
-    <div class="constraints reveal">
-      <div class="cnode"><div class="ci">◇</div><div class="cl">Acquisition</div><div class="cd">Wrong channels, wrong ICP</div></div>
-      <div class="cnode"><div class="ci">◇</div><div class="cl">Conversion</div><div class="cd">Traffic exists, pipeline doesn't</div></div>
-      <div class="cnode"><div class="ci">◇</div><div class="cl">Qualification</div><div class="cd">Wrong leads at volume</div></div>
-      <div class="cnode"><div class="ci">◇</div><div class="cl">Velocity</div><div class="cd">Cycles too long</div></div>
-      <div class="cnode"><div class="ci">◇</div><div class="cl">Retention</div><div class="cd">NRR eroding growth</div></div>
-      <div class="cnode"><div class="ci">◇</div><div class="cl">Expansion</div><div class="cd">Accounts undermonetized</div></div>
-      <div class="cnode"><div class="ci">◇</div><div class="cl">Attribution</div><div class="cd">Blind spots, guesswork</div></div>
+<!-- 02 ENGINE -->
+<section class="hx-sec">
+  <div class="hx-wrap">
+    <div class="hx-head reveal">
+      <div>
+        <div class="hx-eye"><span class="pd"></span><b>02</b> / the growth constraint engine</div>
+        <h2 class="hx-h2">Diagnose. Find. Patch.<br><span class="it">Repeat.</span></h2>
+      </div>
+      <p class="hx-lead">Every engagement runs on the same loop. We map the full funnel, find the one stage holding revenue back, fix it, then run it again on the next constraint.</p>
     </div>
-    <div style="text-align:center;margin-top:48px;" class="reveal"><a href="contact.html" class="btn btn-primary">Find your constraint in 60 seconds <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <div class="hx-loop reveal">
+      <div class="hx-step"><div class="sn">01<i></i></div><h3>Diagnose</h3><p>Map the full funnel, marketing through customer success, against benchmarks. CRM, attribution, and ICP fit included.</p></div>
+      <div class="hx-step on"><div class="sn">02<i></i></div><h3>Find</h3><p>Name the one primary constraint across seven categories. One, not a list of twelve.</p></div>
+      <div class="hx-step"><div class="sn">03<i></i></div><h3>Patch</h3><p>Fix the system first, then point spend, creative, and ABM at the stage that actually moves revenue.</p></div>
+      <div class="hx-step"><div class="sn">04<i></i></div><h3>Repeat</h3><p>Re-run the diagnostic. Once a constraint is solved, the next one becomes the focus.</p></div>
+    </div>
+    <div class="hx-cta-row reveal">
+      <div class="hx-cats"><span class="lbl">Seven categories</span><span class="c">Acquisition</span><span class="c">Conversion</span><span class="c">Qualification</span><span class="c">Velocity</span><span class="c">Retention</span><span class="c">Expansion</span><span class="c">Attribution</span></div>
+      <a href="contact.html" class="btn btn-primary">Find your constraint in 60 seconds <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
   </div>
 </section>
 
-<!-- TEAM POD -->
-<section class="section">
-  <div class="section-head center reveal">
-    <div class="eyebrow">Who works on your account</div>
-    <h2 class="section-title">Three senior operators.<br><span class="it">No junior hand-offs.</span></h2>
-    <p class="section-desc">You've been sold by a partner then handed to someone two years out of school. Not here. Every engagement gets a dedicated three-person pod, and they're the ones who actually do the work.</p>
-  </div>
-  <div class="wrap">
+<!-- 03 POD -->
+<section class="hx-sec">
+  <div class="hx-wrap">
+    <div class="hx-head reveal">
+      <div>
+        <div class="hx-eye"><span class="pd"></span><b>03</b> / who works on your account</div>
+        <h2 class="hx-h2">Three senior operators.<br><span class="it">No junior hand-offs.</span></h2>
+      </div>
+      <p class="hx-lead">You've been sold by a partner then handed to someone two years out of school. Not here. Every engagement gets a dedicated three-person pod, and they're the ones who actually do the work.</p>
+    </div>
     <div class="pod reveal">
       <div class="pod-card"><div class="pic photo"><img src="assets/chalique.jpg" alt="Chalique Seabron"></div><div class="role">Founder · Lead</div><h3>Chalique Seabron</h3><p>Owns strategy and RevOps. Runs the diagnostic, sets the plan, and builds the revenue infrastructure underneath everything.</p><ul><li>Growth Constraint diagnosis</li><li>GTM and channel strategy</li><li>CRM and attribution architecture</li><li>Your main point of contact</li></ul></div>
       <div class="pod-card"><div class="pic">◇</div><div class="role">Execution</div><h3>Paid Media Manager</h3><p>Owns acquisition. Builds and runs the paid program across channels with a Refine Labs-style account structure built to drive pipeline, not impressions.</p><ul><li>Paid LinkedIn and Google</li><li>ABM campaign execution</li><li>Weekly optimization</li><li>Pipeline-based reporting</li></ul></div>
@@ -681,14 +806,19 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
   </div>
 </section>
 
-<!-- CASES TEASER -->
-<section class="section alt">
-  <div class="section-head center reveal">
-    <div class="eyebrow">Case studies</div>
-    <h2 class="section-title">Same budget.<br><span class="it">Different results.</span></h2>
-    <p class="section-desc">Fix the constraint first and the numbers change. Three engagements, three different constraints, all resolved.</p>
-  </div>
-  <div class="wrap">
+<!-- 04 PROOF -->
+<section class="hx-sec">
+  <div class="hx-wrap">
+    <div class="hx-head reveal">
+      <div>
+        <div class="hx-eye"><span class="pd"></span><b>04</b> / the proof</div>
+        <h2 class="hx-h2">Same budget.<br><span class="it">Different results.</span></h2>
+      </div>
+      <div>
+        <p class="hx-lead">Fix the constraint first and the numbers change. Three engagements, three different constraints, all resolved.</p>
+        <p style="margin-top:18px"><a href="results.html" class="hx-more">All case studies →</a></p>
+      </div>
+    </div>
     <div class="cases reveal">
       <div class="case"><div class="cglow"></div><div class="ind">HRTech</div><div class="cl">WOLF</div><div class="cn" data-count="28.75" data-suffix="x">28.75<span class="u">x</span></div><div class="cnl">pipeline-to-spend ratio in 90 days</div><div class="cdesc">The constraint was acquisition efficiency. After rebuilding the account structure and relaunching with ABM and constraint-mapped creative, pipeline-to-spend hit 28.75x.</div><a href="results.html" class="clink">Read the case →</a></div>
       <div class="case"><div class="cglow"></div><div class="ind">FinTech / Gaming</div><div class="cl">CPI</div><div class="cn" data-count="480" data-prefix="$" data-suffix="k">$480<span class="u">k</span></div><div class="cnl">pipeline generated via ABM</div><div class="cdesc">Qualification was the constraint. ABM rebuilt the target list from scratch and pipeline quality shifted immediately, generating $480k in qualified pipeline.</div><a href="results.html" class="clink">Read the case →</a></div>
@@ -697,33 +827,28 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
   </div>
 </section>
 
-<!-- PRICING TEASER -->
-<section class="section">
-  <div class="section-head center reveal">
-    <div class="eyebrow">Transparent pricing</div>
-    <h2 class="section-title">No "request a quote"<br><span class="it">games.</span></h2>
-    <p class="section-desc">You should know what this costs before you book a call. We publish our pricing because confident firms don't hide it, and because it saves us both time.</p>
-  </div>
-  <div class="wrap" style="text-align:center;">
-    <a href="pricing.html" class="btn btn-primary reveal">See pricing <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<!-- 05 PRICING + CTA -->
+<section class="hx-sec hx-close">
+  <div class="hx-close-glow"></div>
+  <div class="hx-wrap hx-close-grid">
+    <div class="hx-price reveal">
+      <div class="hx-eye"><span class="pd"></span><b>05</b> / pricing, in the open</div>
+      <div class="k">Starting at</div>
+      <div class="big">$12k <span>/ month</span></div>
+      <p>One retainer, built on the RevOps foundation, with Paid Acquisition and Creative layered on top. No "request a quote" games.</p>
+      <a href="pricing.html" class="btn btn-ghost">See pricing</a>
+    </div>
+    <div class="reveal">
+      <h2 class="hx-h2">Not sure what's<br>holding revenue <span class="it">back?</span></h2>
+      <p class="hx-lead">Talk directly with the strategist, not a sales rep. We'll get into where your revenue system stalls, what's likely constraining growth, and whether we're the right team to fix it.</p>
+      <div class="hx-actions" style="margin-top:32px">
+        <a href="contact.html" class="btn btn-primary">Book a strategy call <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="services.html" class="btn btn-ghost">Explore services</a>
+      </div>
+    </div>
   </div>
 </section>
-
-<!-- CTA BAND -->
-<div class="cta-band">
-  <div class="cta-band-glow"></div>
-  <div class="cta-band-inner">
-    <div>
-      <div class="eyebrow">Strategy call</div>
-      <h2>Not sure what's<br>holding revenue back?</h2>
-      <p>Talk directly with the strategist, not a sales rep. We'll get into where your revenue system stalls, what's likely constraining growth, and whether we're the right team to fix it.</p>
-    </div>
-    <div class="cta-band-actions">
-      <a href="contact.html" class="btn btn-primary">Book a strategy call <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a href="services.html" class="btn btn-ghost">Explore services</a>
-    </div>
-  </div>
-</div>
+</main>
 
 <!-- FOOTER -->
 <footer>
