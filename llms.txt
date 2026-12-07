@@ -1,0 +1,38 @@
+# Evron
+
+> Evron is a revenue marketing firm for B2B SaaS companies at roughly $10M to $50M ARR, based in Austin, Texas. Evron diagnoses the one constraint limiting revenue, rebuilds the revenue system around it with RevOps, then scales paid acquisition and creative measured on pipeline and revenue, not leads.
+
+## What Evron does
+- Three capabilities run as one system: RevOps (CRM architecture, lifecycle stages, routing, multi-touch attribution, dashboards), Paid Acquisition (paid LinkedIn and Google, account-based marketing), and Creative (ads, landing pages, monthly refresh).
+- Every engagement starts with a Revenue Diagnostic using the Growth Constraint Engine, which scores seven categories: acquisition, conversion, qualification, velocity, retention, expansion, and attribution.
+- Method: the Revenue Engineering Model, six phases: Uncover, Develop, Activate, Indicate, Validate, Integrate.
+- Each account is run by a dedicated senior pod: a strategist, a paid media manager, and a creative director.
+
+## Pricing
+- Retainer starting at $12k per month, scoped across RevOps, Paid Acquisition, and Creative. Ad spend is separate.
+- Standalone Revenue Diagnostic: $25k one-time, credited in full toward a retainer.
+- Month to month, 30 days' notice.
+
+## Results
+- WOLF (HRTech): 28.75x pipeline-to-spend ratio, $1.45M in pipeline, 365% more SQLs.
+- CPI (FinTech / Gaming): more than $1.2M in pipeline; sales cycle compressed from 18 months to 12.
+- Home365 (PropTech): 209% CAC reduction; more than $1M in pipeline on $21k of spend.
+
+## How Evron is different
+- Traditional agencies optimize activity and demand gen agencies optimize leads; Evron optimizes pipeline and revenue, starts with a diagnosis instead of a media plan, and owns the full GTM system including RevOps.
+
+## Key pages
+- [Home](https://evron.marketing/)
+- [What is revenue marketing?](https://evron.marketing/what-is-revenue-marketing.html): definition, comparison with demand generation, FAQ
+- [Services](https://evron.marketing/services.html)
+- [Revenue Diagnostic](https://evron.marketing/service-diagnostic.html)
+- [Pricing](https://evron.marketing/pricing.html)
+- [Method](https://evron.marketing/method.html)
+- [Results and case studies](https://evron.marketing/results.html)
+- [Blog](https://evron.marketing/blog.html)
+- [Revenue Bytes podcast](https://evron.marketing/revenue-bytes.html)
+- [Book a strategy call](https://evron.marketing/contact.html)
+
+## Contact
+- Email: hello@evron.marketing
+- Strategy call: https://calendly.com/sales-evron/strategy

@@ -3,8 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Results · Evron Revenue Engineering</title>
-<meta name="description" content="Real B2B SaaS case studies from Evron: 28.75x pipeline-to-spend, $480k ABM pipeline, 209% CAC reduction. Challenge, diagnosis, action, result.">
+<!-- SEO -->
+<title>B2B SaaS Case Studies: Pipeline, CAC, SQLs | Evron</title>
+<meta name="description" content="Case studies: 28.75x pipeline-to-spend and 365% more SQLs (WOLF), $1.2M+ pipeline and 18 to 12 month cycle (CPI), 209% lower CAC (Home365).">
+<link rel="canonical" href="https://evron.marketing/results.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#080807">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Evron">
+<meta property="og:title" content="B2B SaaS Case Studies: Pipeline, CAC, SQLs | Evron">
+<meta property="og:description" content="Case studies: 28.75x pipeline-to-spend and 365% more SQLs (WOLF), $1.2M+ pipeline and 18 to 12 month cycle (CPI), 209% lower CAC (Home365).">
+<meta property="og:url" content="https://evron.marketing/results.html">
+<meta property="og:image" content="https://evron.marketing/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Evron: fix the constraint, then scale the revenue.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="B2B SaaS Case Studies: Pipeline, CAC, SQLs | Evron">
+<meta name="twitter:description" content="Case studies: 28.75x pipeline-to-spend and 365% more SQLs (WOLF), $1.2M+ pipeline and 18 to 12 month cycle (CPI), 209% lower CAC (Home365).">
+<meta name="twitter:image" content="https://evron.marketing/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://evron.marketing/"},{"@type":"ListItem","position":2,"name":"Results","item":"https://evron.marketing/results.html"}]}]}</script>
+<!-- /SEO -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -529,6 +550,23 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
   .footer-inner { grid-template-columns:1fr; }
 }
 
+
+/* ===== EVRON v2 shared (sitewide synergy) ===== */
+.eyebrow::before { width:6px; height:6px; border-radius:50%; background:var(--accent); opacity:1; box-shadow:0 0 10px var(--accent); animation:v2pulse 2.4s ease infinite; }
+@keyframes v2pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+.grid-2,.grid-3,.pricing,.pod,.cases,.compare,.case-deep,.svc-detail-grid,.svc-steps,.values-grid,.constraints { border-radius:4px; overflow:hidden; }
+.spotlight { position:absolute; inset:0; pointer-events:none; border-radius:inherit; background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(245,147,10,.09),transparent 62%); opacity:0; transition:opacity .35s ease; z-index:0; }
+@media (hover:hover){ .spot-host:hover .spotlight { opacity:1; } }
+.hx-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--border); border:1px solid var(--border); border-radius:4px; overflow:hidden; }
+.hx-stat { background:var(--bg-2); padding:30px 28px; }
+.hx-stat .n { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(34px,3.6vw,48px); color:var(--accent); text-shadow:0 0 30px rgba(245,147,10,.4); letter-spacing:-.02em; line-height:1; }
+.hx-stat .c { font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted-2); margin-top:12px; line-height:1.6; }
+@media (max-width:980px){ .hx-stats{grid-template-columns:repeat(2,1fr)} }
+@media (prefers-reduced-motion:reduce){ .eyebrow::before{animation:none} }
+
+/* faint 25/50/75 grid lines (brand kit) */
+body { background-image:linear-gradient(90deg,transparent calc(25% - 1px),rgba(36,35,24,.5) calc(25% - 1px),rgba(36,35,24,.5) 25%,transparent 25%,transparent calc(50% - 1px),rgba(36,35,24,.5) calc(50% - 1px),rgba(36,35,24,.5) 50%,transparent 50%,transparent calc(75% - 1px),rgba(36,35,24,.5) calc(75% - 1px),rgba(36,35,24,.5) 75%,transparent 75%); }
+@media (max-width:980px){ body{background-image:none} }
 </style>
 <!-- HubSpot tracking (portal 248238676) -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/248238676.js"></script>
@@ -554,7 +592,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
     <li><a href="results.html" class="active">Results</a></li>
     <li class="nav-dd"><a href="resources.html">Resources</a>
       <div class="nav-dd-menu">
-        <a href="resources.html">All Resources<small>Guides, data, playbooks</small></a>
+        <a href="resources.html">All Resources<small>Guides, data, playbooks</small></a><a href="what-is-revenue-marketing.html">Revenue marketing<small>The definition, and how it differs</small></a>
         <a href="blog.html">Blog<small>RevOps & GTM writing</small></a>
         <a href="revenue-bytes.html">Revenue Bytes<small>The podcast</small></a>
       </div>
@@ -581,13 +619,13 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
       <div class="case-deep-head">
         <div class="cglow"></div>
         <div><div class="ind">HRTech</div><div class="cl">WOLF</div></div>
-        <div class="bignum" data-count="28.75" data-suffix="x">28.75<span class="u">x</span><small>pipeline-to-spend · 90 days</small></div>
+        <div class="bignum" data-count="28.75" data-suffix="x">28.75<span class="u">x</span><small>pipeline-to-spend · $1.45M pipeline · 365% more SQLs</small></div>
       </div>
       <div class="case-deep-body">
-        <div class="cdb"><h4>Challenge</h4><p>Budget was going into broad paid targeting with no ICP precision. Spend was high, pipeline was thin, and nobody could say which accounts were worth chasing.</p></div>
-        <div class="cdb"><h4>Diagnosis</h4><p>The Growth Constraint Engine flagged acquisition efficiency as the primary constraint. The system was reaching the wrong accounts at scale.</p></div>
-        <div class="cdb"><h4>What we did</h4><p>Rebuilt the account structure, relaunched with ABM targeting and constraint-mapped creative, and tied everything to pipeline reporting instead of clicks.</p></div>
-        <div class="cdb"><h4>Result</h4><p>A 28.75x pipeline-to-spend ratio inside 90 days, on the same budget, by pointing it at accounts that could actually convert.</p></div>
+        <div class="cdb"><h4>Challenge</h4><p>Qualified leads were converting at a high rate, and the company still wasn't profitable. More pipeline wasn't going to fix it.</p></div>
+        <div class="cdb"><h4>Diagnosis</h4><p>Unit economics was the constraint. CAC payback ran about nine months, while one segment got its value by month three and churned. That segment was being acquired at a loss.</p></div>
+        <div class="cdb"><h4>What we did</h4><p>Cut the segment from targeting in the short term, pointed spend at accounts that stayed, and worked with leadership on a longer-term pricing restructure.</p></div>
+        <div class="cdb"><h4>Result</h4><p>A 28.75x pipeline-to-spend ratio, $1.45M in pipeline, and 365% more SQLs, built on accounts that actually pay back.</p></div>
       </div>
     </div>
   </div>
@@ -600,13 +638,13 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
       <div class="case-deep-head">
         <div class="cglow"></div>
         <div><div class="ind">FinTech / Gaming</div><div class="cl">CPI</div></div>
-        <div class="bignum" data-count="480" data-prefix="$" data-suffix="k">$480<span class="u">k</span><small>qualified pipeline via ABM</small></div>
+        <div class="bignum" data-count="1.2" data-prefix="$" data-suffix="M+">$1.2<span class="u">M+</span><small>pipeline · sales cycle 18 → 12 months</small></div>
       </div>
       <div class="case-deep-body">
-        <div class="cdb"><h4>Challenge</h4><p>Marketing was generating plenty of volume, but sales couldn't close it. Leads came in, then stalled and died in the pipeline.</p></div>
+        <div class="cdb"><h4>Challenge</h4><p>Enterprise deals were taking as long as 18 months to close, and marketing volume wasn't turning into pipeline sales could move.</p></div>
         <div class="cdb"><h4>Diagnosis</h4><p>Qualification was the constraint, not volume. The wrong accounts were entering the funnel, so more leads meant more wasted sales time.</p></div>
         <div class="cdb"><h4>What we did</h4><p>Rebuilt the target account list from the real ICP and ran a coordinated ABM program against accounts that fit, with sales and marketing aligned.</p></div>
-        <div class="cdb"><h4>Result</h4><p>$480k in qualified pipeline generated through the ABM program, with pipeline quality shifting almost immediately.</p></div>
+        <div class="cdb"><h4>Result</h4><p>More than $1.2M in pipeline, and a sales cycle compressed from 18 months to 12.</p></div>
       </div>
     </div>
   </div>
@@ -619,13 +657,13 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
       <div class="case-deep-head">
         <div class="cglow"></div>
         <div><div class="ind">PropTech</div><div class="cl">Home365</div></div>
-        <div class="bignum" data-count="209" data-suffix="%">209<span class="u">%</span><small>CAC reduction</small></div>
+        <div class="bignum" data-count="209" data-suffix="%">209<span class="u">%</span><small>CAC reduction · $1M+ pipeline on $21k spend</small></div>
       </div>
       <div class="case-deep-body">
         <div class="cdb"><h4>Challenge</h4><p>Customer acquisition cost was climbing and nobody could explain why. Spend was spread across channels with no clear read on what was actually driving customers.</p></div>
         <div class="cdb"><h4>Diagnosis</h4><p>Attribution blindness was the primary constraint. Without multi-touch attribution, budget decisions were guesses, and the guesses were expensive.</p></div>
         <div class="cdb"><h4>What we did</h4><p>Connected multi-touch attribution, exposed where cost was really accruing, and rebuilt the channel mix around what the data actually showed.</p></div>
-        <div class="cdb"><h4>Result</h4><p>A 209% reduction in CAC. Same budget, completely different allocation, because for the first time it was pointed at what worked.</p></div>
+        <div class="cdb"><h4>Result</h4><p>A 209% reduction in CAC and more than $1M in pipeline on $21k of spend, because for the first time the budget was pointed at what worked.</p></div>
       </div>
     </div>
   </div>
@@ -634,14 +672,17 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
 <!-- TESTIMONIALS -->
 <section class="section alt">
   <div class="section-head center reveal">
-    <div class="eyebrow">What clients say</div>
-    <h2 class="section-title">They came for ads.<br>They stayed for the <span class="it">system.</span></h2>
+    <div class="eyebrow">Don't take our word for it</div>
+    <h2 class="section-title">Ask the people<br>we've <span class="it">worked with.</span></h2>
+    <p class="section-desc">Every number on this page comes from a real engagement. On your strategy call, ask to speak with a client reference and we'll set it up.</p>
   </div>
-  <div class="testimonials reveal">
-    <!-- ILLUSTRATIVE testimonials. Believable placeholders to be replaced with real, approved client quotes before publishing. -->
-    <div class="tcard"><div class="quote-mark">"</div><p class="tq">We'd already burned through two agencies that wanted to talk about ad creative and cost-per-lead. Chalique spent the first two weeks in our CRM instead and came back with a different answer: our targeting was the problem, not the budget. That reframe changed the whole program.</p><div class="tperson"><div class="tav">DL</div><div><div class="tname">Danielle Reyes</div><div class="trole">VP Marketing · WOLF</div></div></div></div>
-    <div class="tcard"><div class="quote-mark">"</div><p class="tq">Honestly the diagnostic alone would have been worth it. We finally understood why pipeline kept stalling, and it wasn't a volume problem like everyone kept telling us. Sales and marketing stopped arguing once the data was on the table.</p><div class="tperson"><div class="tav">MK</div><div><div class="tname">Marcus Okafor</div><div class="trole">CRO · CPI</div></div></div></div>
-    <div class="tcard"><div class="quote-mark">"</div><p class="tq">What stood out was that we never increased spend. They just moved it to where the data actually pointed. Three agencies had managed our paid before and not one of them had bothered to connect our attribution properly.</p><div class="tperson"><div class="tav">SP</div><div><div class="tname">Sophie Tran</div><div class="trole">CEO · Home365</div></div></div></div>
+  <div class="wrap">
+    <div class="hx-stats reveal">
+      <div class="hx-stat"><div class="n" data-count="28.75" data-suffix="x">28.75x</div><div class="c">pipeline-to-spend<br>WOLF · HRTech</div></div>
+      <div class="hx-stat"><div class="n" data-count="365" data-suffix="%">365%</div><div class="c">more SQLs<br>WOLF · HRTech</div></div>
+      <div class="hx-stat"><div class="n" data-count="1.2" data-prefix="$" data-suffix="M+">$1.2M+</div><div class="c">pipeline<br>CPI · FinTech / Gaming</div></div>
+      <div class="hx-stat"><div class="n" data-count="209" data-suffix="%">209%</div><div class="c">CAC reduction<br>Home365 · PropTech</div></div>
+    </div>
   </div>
 </section>
 
@@ -657,13 +698,12 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
   <div class="footer-inner">
     <div>
       <div class="footer-logo">EVRON<span>.</span></div>
-      <p class="footer-tag">Revenue Engineering for B2B SaaS. Diagnose the constraint, fix the system, scale the revenue.</p>
-      <div class="footer-social">
-      </div>
+      <p class="footer-tag">Revenue marketing for B2B SaaS. Diagnose the constraint, fix the system, scale the revenue.</p>
+      <div class="footer-social"><a href="https://open.spotify.com/show/2U7CGsW9vSSVbo4MOY99FB" target="_blank" rel="noopener" aria-label="Revenue Bytes on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.6.6 0 0 1-.86.2c-2.35-1.43-5.3-1.76-8.79-.96a.62.62 0 1 1-.28-1.2c3.8-.88 7.08-.5 9.72 1.1.3.18.4.57.21.86zm1.23-2.74a.78.78 0 0 1-1.08.26c-2.7-1.66-6.8-2.14-9.99-1.18a.78.78 0 1 1-.45-1.49c3.64-1.1 8.16-.56 11.26 1.34.37.22.49.7.26 1.07zm.1-2.85C14.78 8.95 9.4 8.76 6.3 9.7a.94.94 0 1 1-.54-1.8c3.56-1.08 9.5-.87 13.25 1.36a.94.94 0 0 1-.96 1.6z"/></svg></a><a href="https://podcasts.apple.com/us/podcast/id1708496616" target="_blank" rel="noopener" aria-label="Revenue Bytes on Apple Podcasts"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.3 4.7 3.3 5.9l.3-1.5A5.5 5.5 0 1 1 15.4 13.4l.3 1.5A7 7 0 0 0 12 2zm0 3.5a3.5 3.5 0 0 0-2.1 6.3l.4-1.6a2 2 0 1 1 3.4 0l.4 1.6A3.5 3.5 0 0 0 12 5.5zm0 6a1.6 1.6 0 0 0-1.6 1.8l.8 7.4a.8.8 0 0 0 1.6 0l.8-7.4A1.6 1.6 0 0 0 12 11.5z"/></svg></a></div>
     </div>
     <div class="footer-col"><h4>Services</h4><a href="services.html">All Services</a><a href="service-diagnostic.html">Revenue Diagnostic</a><a href="service-revops.html">RevOps</a><a href="service-paid.html">Paid Acquisition</a><a href="service-abm.html">ABM</a><a href="service-creative.html">Creative</a></div>
     <div class="footer-col"><h4>Company</h4><a href="method.html">Method</a><a href="results.html">Results</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="careers.html">Careers</a></div>
-    <div class="footer-col"><h4>Resources</h4><a href="resources.html">All Resources</a><a href="blog.html">Blog</a><a href="revenue-bytes.html">Revenue Bytes</a><a href="contact.html#quiz">Constraint Check</a></div>
+    <div class="footer-col"><h4>Resources</h4><a href="resources.html">All Resources</a><a href="what-is-revenue-marketing.html">What is revenue marketing?</a><a href="blog.html">Blog</a><a href="revenue-bytes.html">Revenue Bytes</a><a href="contact.html#quiz">Constraint Check</a></div>
     <div class="footer-col"><h4>Get started</h4><a href="contact.html">Book a strategy call</a><a href="pricing.html">See Pricing</a><a href="mailto:hello@evron.marketing">hello@evron.marketing</a></div>
   </div>
   <div class="footer-bottom">
@@ -855,6 +895,19 @@ if (qbody) {
   renderQuestion();
 }
 
+</script>
+<script>
+/* EVRON v2: cursor spotlight on cards */
+(function(){
+  if(!window.matchMedia('(hover:hover)').matches) return;
+  document.querySelectorAll('.cardx,.price-card,.pod-card,.case,.case-deep,.svc-detail-cell,.svc-step,.blog-card,.cnode,.hx-stat,.svc-block,.contact-direct').forEach(function(el){
+    if(el.classList.contains('spot-host')) return;
+    el.classList.add('spot-host');
+    if(getComputedStyle(el).position==='static') el.style.position='relative';
+    var s=document.createElement('span'); s.className='spotlight'; el.insertBefore(s, el.firstChild);
+    el.addEventListener('mousemove',function(e){ var r=el.getBoundingClientRect(); el.style.setProperty('--mx',(e.clientX-r.left)+'px'); el.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+  });
+})();
 </script>
 </body>
 </html>
