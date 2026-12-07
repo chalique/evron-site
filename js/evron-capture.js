@@ -68,6 +68,7 @@ window.EVRON_HS = {
       '.nl input{flex:1;min-width:0;background:var(--bg-2);border:0;color:var(--white);padding:11px 12px;font-family:"DM Mono",monospace;font-size:12px}' +
       '.nl input:focus{outline:none}' +
       '.nl button{background:var(--accent);color:var(--bg);font-family:Syne,sans-serif;font-weight:700;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:0 14px;border:0;cursor:pointer}' +
+      '.nl .nl-legal{font-size:9px;color:var(--muted);margin-top:8px;letter-spacing:.03em}.nl .nl-legal a{color:var(--muted-2);text-decoration:underline}' +
       '.nl .nl-msg{font-size:11px;color:var(--muted-2);margin-top:8px;display:none}';
     document.head.appendChild(css);
     const wrap = document.createElement('div');
@@ -77,7 +78,8 @@ window.EVRON_HS = {
       '<p>One sharp idea on revenue systems, every other week.</p>' +
       '<form id="nlForm"><input type="email" name="email" placeholder="you@company.com" required aria-label="Work email">' +
       '<button type="submit">Join</button></form>' +
-      '<div class="nl-msg" id="nlMsg"></div>';
+      '<div class="nl-msg" id="nlMsg"></div>' +
+      '<div class="nl-legal">See our <a href="privacy.html">Privacy Policy</a>. Unsubscribe anytime.</div>';
     tag.insertAdjacentElement('afterend', wrap);
     const form = wrap.querySelector('form');
     const msg = wrap.querySelector('#nlMsg');

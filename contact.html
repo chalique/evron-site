@@ -179,6 +179,8 @@ nav.scrolled, nav.solid { background:rgba(8,8,7,0.82); border-bottom-color:var(-
 .sc-form .sc-check input { width:auto; padding:0; }
 .sc-form button { background:var(--accent); color:var(--bg); font-family:'Syne',sans-serif; font-weight:700; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; padding:15px 22px; border:0; cursor:pointer; transition:background .2s; }
 .sc-form button:hover { background:var(--accent-2); }
+.sc-legal { font-size:10px; color:var(--muted); letter-spacing:0.03em; margin-top:-4px; }
+.sc-legal a { color:var(--muted-2); text-decoration:underline; }
 .sc-msg { font-size:12px; color:var(--muted-2); line-height:1.8; display:none; }
 .sc-msg a { color:var(--accent); }
 @media (max-width:640px){ .sc-row{grid-template-columns:1fr} }
@@ -609,6 +611,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
         <label>How did you first hear about us?<textarea name="self_reported_source_raw" rows="2" required></textarea></label>
         <label class="sc-check"><input type="checkbox" name="nl"> Send me the Evron newsletter</label>
         <button type="submit">Request a call</button>
+        <p class="sc-legal">By submitting, you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
         <div class="sc-msg" id="scMsg"></div>
       </form>
 
@@ -648,7 +651,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
   </div>
   <div class="footer-bottom">
     <span>&copy; 2026 Evron. Austin, TX. evron.marketing</span>
-    <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="careers.html">Careers</a></div>
+    <div class="footer-bottom-links"><a href="privacy.html">Privacy</a><a href="careers.html">Careers</a></div>
   </div>
 </footer>
 <script>
