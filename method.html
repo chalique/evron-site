@@ -41,7 +41,10 @@ button { font-family:inherit; cursor:pointer; border:none; background:none; colo
 nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:0 40px; height:66px; border-bottom:1px solid transparent; transition:background .3s,border-color .3s,backdrop-filter .3s; }
 nav.scrolled, nav.solid { background:rgba(8,8,7,0.82); border-bottom-color:var(--border); backdrop-filter:blur(18px); }
 .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:18px; letter-spacing:0.05em; text-transform:uppercase; display:flex; align-items:center; gap:9px; }
-.nav-logo span { color:var(--accent); }
+.nav-logo .wm { color:var(--white); transition:text-shadow .3s ease; }
+.nav-logo .wm span { color:var(--accent); display:inline-block; transition:transform .4s cubic-bezier(.2,1.5,.4,1), text-shadow .4s ease; }
+.nav-logo:hover .wm { text-shadow:0 0 22px rgba(246,244,238,0.22); }
+.nav-logo:hover .wm span { transform:scale(1.6) translateY(-2px); text-shadow:0 0 16px rgba(245,147,10,0.95); }
 .nav-logo .dot { width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 12px var(--accent); animation:pulse 2.4s ease infinite; }
 .nav-links { display:flex; align-items:center; gap:30px; list-style:none; }
 .nav-links a { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted-2); transition:color .2s; position:relative; }
@@ -533,7 +536,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
 <body>
 
 <nav id="nav" class="solid">
-  <a href="index.html" class="nav-logo"><span class="dot"></span><span class="wm">EVRO<span>N</span></span></a>
+  <a href="index.html" class="nav-logo"><span class="wm">EVRON<span>.</span></span></a>
   <ul class="nav-links" id="navLinks">
     <li class="nav-dd"><a href="services.html">Services</a>
       <div class="nav-dd-menu">
@@ -557,7 +560,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
     </li>
     <li><a href="about.html">About</a></li>
   </ul>
-  <a href="contact.html" class="nav-cta">Book a call</a>
+  <a href="contact.html" class="nav-cta">Book a strategy call</a>
   <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
 </nav>
 
@@ -609,9 +612,9 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
     <div class="phase-panels" id="phasePanels">
       <div class="phase-panel active"><div class="pt">Phase 01 · Uncover</div><h3>Find the constraint<br>holding revenue back</h3><p>We run a full revenue audit before a single ad goes live. CRM data, funnel conversion, attribution gaps, ICP fit, all mapped against the seven constraint categories to identify your primary bottleneck.</p><div class="deliv"><div class="deliv-h">Deliverables</div><ul><li>Revenue Health Audit report</li><li>Growth Constraint diagnosis (primary + secondary)</li><li>Funnel conversion map with drop-off points</li><li>Attribution gap analysis</li><li>30-60-90 day action plan</li></ul></div></div>
       <div class="phase-panel"><div class="pt">Phase 02 · Develop</div><h3>Build the strategy<br>around the constraint</h3><p>With the constraint identified, we architect the go-to-market strategy. ICP, channel mix, messaging, and offer structure, all built to address the specific bottleneck instead of a generic playbook.</p><div class="deliv"><div class="deliv-h">Deliverables</div><ul><li>ICP and TAM refinement</li><li>Channel prioritization framework</li><li>Messaging architecture by buyer stage</li><li>Offer strategy and positioning</li><li>90-day sprint plan</li></ul></div></div>
-      <div class="phase-panel"><div class="pt">Phase 03 · Activate</div><h3>Launch execution<br>across every layer</h3><p>RevOps infrastructure is built or fixed first. Then paid acquisition launches with the right account structure, creative strategy, and targeting. Sixteen creatives at launch across four campaign layers.</p><div class="deliv"><div class="deliv-h">Deliverables</div><ul><li>CRM configuration and pipeline setup</li><li>Paid media account structure (LinkedIn, Google)</li><li>16-creative launch package</li><li>ABM target list and outbound sequences</li><li>Attribution tooling connected (Dreamdata)</li></ul></div></div>
-      <div class="phase-panel"><div class="pt">Phase 04 · Indicate</div><h3>Build signal before<br>reporting numbers</h3><p>We establish leading indicators, engaged accounts, pipeline velocity, creative performance, tracked in real time via live dashboards. No waiting 90 days to know if things are working.</p><div class="deliv"><div class="deliv-h">Deliverables</div><ul><li>Databox live dashboard (real-time)</li><li>Engaged account tracking (Dreamdata)</li><li>Weekly creative performance log</li><li>Pipeline velocity report</li><li>Leading indicator framework</li></ul></div></div>
-      <div class="phase-panel"><div class="pt">Phase 05 · Validate</div><h3>Prove what works.<br>Kill what doesn't.</h3><p>Underperforming creatives are cut after one week with zero conversions. Winners scale after two consecutive weeks on top. Monthly deep dives via Coefficient surface the patterns that optimize the system.</p><div class="deliv"><div class="deliv-h">Deliverables</div><ul><li>Monthly creative audit and rotation</li><li>Coefficient quarterly deep-dive</li><li>Channel-level ROI analysis</li><li>Funnel conversion update</li><li>Constraint re-evaluation checkpoint</li></ul></div></div>
+      <div class="phase-panel"><div class="pt">Phase 03 · Activate</div><h3>Launch execution<br>across every layer</h3><p>RevOps infrastructure is built or fixed first. Then paid acquisition launches with the right account structure, creative strategy, and targeting. Sixteen creatives at launch across four campaign layers.</p><div class="deliv"><div class="deliv-h">Deliverables</div><ul><li>CRM configuration and pipeline setup</li><li>Paid media account structure (LinkedIn, Google)</li><li>16-creative launch package</li><li>ABM target list and outbound sequences</li><li>Attribution tooling connected</li></ul></div></div>
+      <div class="phase-panel"><div class="pt">Phase 04 · Indicate</div><h3>Build signal before<br>reporting numbers</h3><p>We establish leading indicators, engaged accounts, pipeline velocity, creative performance, tracked in real time via live dashboards. No waiting 90 days to know if things are working.</p><div class="deliv"><div class="deliv-h">Deliverables</div><ul><li>Live dashboard (real-time)</li><li>Engaged account tracking</li><li>Weekly creative performance log</li><li>Pipeline velocity report</li><li>Leading indicator framework</li></ul></div></div>
+      <div class="phase-panel"><div class="pt">Phase 05 · Validate</div><h3>Prove what works.<br>Kill what doesn't.</h3><p>Underperforming creatives are cut after one week with zero conversions. Winners scale after two consecutive weeks on top. Monthly deep dives surface the patterns that optimize the system.</p><div class="deliv"><div class="deliv-h">Deliverables</div><ul><li>Monthly creative audit and rotation</li><li>Quarterly data deep-dive</li><li>Channel-level ROI analysis</li><li>Funnel conversion update</li><li>Constraint re-evaluation checkpoint</li></ul></div></div>
       <div class="phase-panel"><div class="pt">Phase 06 · Integrate</div><h3>Make the system<br>self-sustaining</h3><p>At completion, every process, dashboard, and playbook is documented and handed off. The revenue system runs without us. That's the goal. Clients who scale graduate into ongoing partnership.</p><div class="deliv"><div class="deliv-h">Deliverables</div><ul><li>Full RevOps playbook documentation</li><li>Dashboard ownership transfer</li><li>Team training and handoff</li><li>90-day post-program monitoring</li><li>Growth path advisory session</li></ul></div></div>
     </div>
   </div>
@@ -644,7 +647,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
 <footer>
   <div class="footer-inner">
     <div>
-      <div class="footer-logo">EVRO<span>N</span></div>
+      <div class="footer-logo">EVRON<span>.</span></div>
       <p class="footer-tag">Revenue Engineering for B2B SaaS. Diagnose the constraint, fix the system, scale the revenue.</p>
       <div class="footer-social">
       </div>
@@ -652,7 +655,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
     <div class="footer-col"><h4>Services</h4><a href="services.html">All Services</a><a href="service-diagnostic.html">Revenue Diagnostic</a><a href="service-revops.html">RevOps</a><a href="service-paid.html">Paid Acquisition</a><a href="service-abm.html">ABM</a><a href="service-creative.html">Creative</a></div>
     <div class="footer-col"><h4>Company</h4><a href="method.html">Method</a><a href="results.html">Results</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="careers.html">Careers</a></div>
     <div class="footer-col"><h4>Resources</h4><a href="resources.html">All Resources</a><a href="blog.html">Blog</a><a href="revenue-bytes.html">Revenue Bytes</a><a href="contact.html#quiz">Constraint Check</a></div>
-    <div class="footer-col"><h4>Get started</h4><a href="contact.html">Book a Call</a><a href="pricing.html">See Pricing</a><a href="mailto:hello@evron.marketing">hello@evron.marketing</a></div>
+    <div class="footer-col"><h4>Get started</h4><a href="contact.html">Book a strategy call</a><a href="pricing.html">See Pricing</a><a href="mailto:hello@evron.marketing">hello@evron.marketing</a></div>
   </div>
   <div class="footer-bottom">
     <span>&copy; 2026 Evron. Austin, TX. evron.marketing</span>

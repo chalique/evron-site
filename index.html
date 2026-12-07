@@ -41,7 +41,10 @@ button { font-family:inherit; cursor:pointer; border:none; background:none; colo
 nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:0 40px; height:66px; border-bottom:1px solid transparent; transition:background .3s,border-color .3s,backdrop-filter .3s; }
 nav.scrolled, nav.solid { background:rgba(8,8,7,0.82); border-bottom-color:var(--border); backdrop-filter:blur(18px); }
 .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:18px; letter-spacing:0.05em; text-transform:uppercase; display:flex; align-items:center; gap:9px; }
-.nav-logo span { color:var(--accent); }
+.nav-logo .wm { color:var(--white); transition:text-shadow .3s ease; }
+.nav-logo .wm span { color:var(--accent); display:inline-block; transition:transform .4s cubic-bezier(.2,1.5,.4,1), text-shadow .4s ease; }
+.nav-logo:hover .wm { text-shadow:0 0 22px rgba(246,244,238,0.22); }
+.nav-logo:hover .wm span { transform:scale(1.6) translateY(-2px); text-shadow:0 0 16px rgba(245,147,10,0.95); }
 .nav-logo .dot { width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 12px var(--accent); animation:pulse 2.4s ease infinite; }
 .nav-links { display:flex; align-items:center; gap:30px; list-style:none; }
 .nav-links a { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted-2); transition:color .2s; position:relative; }
@@ -231,6 +234,8 @@ nav.scrolled, nav.solid { background:rgba(8,8,7,0.82); border-bottom-color:var(-
 .pod-card { background:var(--surface); padding:40px 32px; transition:background .3s; position:relative; overflow:hidden; }
 .pod-card:hover { background:var(--surface-2); }
 .pod-card .pic { width:54px; height:54px; margin-bottom:24px; display:flex; align-items:center; justify-content:center; background:var(--accent-dim); border:1px solid rgba(245,147,10,0.25); color:var(--accent); font-size:22px; clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); }
+.pod-card .pic.photo { clip-path:none; border-radius:50%; background:none; border:1px solid var(--border-2); overflow:hidden; }
+.pod-card .pic.photo img { width:100%; height:100%; object-fit:cover; object-position:center 28%; display:block; }
 .pod-card h3 { font-family:'Syne',sans-serif; font-weight:800; font-size:18px; margin-bottom:6px; }
 .pod-card .role { font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent); margin-bottom:18px; }
 .pod-card p { font-size:12px; color:var(--muted-2); line-height:1.8; margin-bottom:18px; }
@@ -329,6 +334,15 @@ nav.scrolled, nav.solid { background:rgba(8,8,7,0.82); border-bottom-color:var(-
 .marquee .mk { font-family:'Syne',sans-serif; font-weight:800; font-size:22px; letter-spacing:0.04em; color:var(--muted-2); opacity:.7; white-space:nowrap; transition:color .2s,opacity .2s; }
 .marquee .mk:hover { color:var(--accent); opacity:1; }
 .marquee .mk small { font-family:'DM Mono',monospace; font-weight:400; font-size:10px; color:var(--muted); display:block; letter-spacing:0.1em; text-transform:uppercase; }
+/* light client logo wall (tonal break) */
+.clients-light { background:#f3f1ea; border-top:1px solid #e2dfd4; border-bottom:1px solid #e2dfd4; padding:54px 40px; position:relative; z-index:1; }
+.clients-light .cl-label { text-align:center; font-size:10px; letter-spacing:0.28em; text-transform:uppercase; color:#8a8678; margin-bottom:34px; }
+.logo-wall { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; max-width:1060px; margin:0 auto; }
+.logo-wall .lw { display:flex; align-items:center; justify-content:center; height:72px; background:#fff; border:1px solid #e6e3d8; border-radius:10px; font-family:'Syne',sans-serif; font-weight:800; font-size:19px; letter-spacing:0.01em; color:#16140f; opacity:.82; transition:transform .25s,box-shadow .25s,opacity .25s; }
+.logo-wall .lw:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(0,0,0,0.07); opacity:1; }
+.logo-wall .lw .se { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--accent); margin-right:5px; }
+.logo-wall .lw.mono { font-family:'DM Mono',monospace; font-weight:500; font-size:17px; }
+@media (max-width:860px){ .logo-wall{grid-template-columns:repeat(2,1fr);gap:12px} .logo-wall .lw{height:60px;font-size:16px} }
 
 /* ABOUT/FOUNDER */
 .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start; max-width:var(--maxw); margin:0 auto; }
@@ -533,7 +547,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
 <body>
 
 <nav id="nav">
-  <a href="index.html" class="nav-logo"><span class="dot"></span><span class="wm">EVRO<span>N</span></span></a>
+  <a href="index.html" class="nav-logo"><span class="wm">EVRON<span>.</span></span></a>
   <ul class="nav-links" id="navLinks">
     <li class="nav-dd"><a href="services.html">Services</a>
       <div class="nav-dd-menu">
@@ -557,7 +571,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
     </li>
     <li><a href="about.html">About</a></li>
   </ul>
-  <a href="contact.html" class="nav-cta">Book a call</a>
+  <a href="contact.html" class="nav-cta">Book a strategy call</a>
   <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
 </nav>
 
@@ -586,14 +600,22 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
   </div>
 </section>
 
-<!-- PROOF BAR -->
-<div class="proofbar">
-  <div class="proofbar-label">Revenue engineered for operators across</div>
-  <div class="marquee">
-    <span class="mk">WOLF <small>HRTech</small></span><span class="mk">CPI <small>FinTech / Gaming</small></span><span class="mk">Home365 <small>PropTech</small></span>
-    <span class="mk">WOLF <small>HRTech</small></span><span class="mk">CPI <small>FinTech / Gaming</small></span><span class="mk">Home365 <small>PropTech</small></span>
+<!-- CLIENT LOGO WALL (light) -->
+<section class="clients-light">
+  <div class="wrap">
+    <p class="cl-label">Revenue engineered for B2B SaaS operators</p>
+    <div class="logo-wall">
+      <span class="lw">WOLF</span>
+      <span class="lw mono">home365</span>
+      <span class="lw"><span class="se">flo</span>Recruit</span>
+      <span class="lw mono">JourneyFoods</span>
+      <span class="lw">gather</span>
+      <span class="lw">COTU</span>
+      <span class="lw mono">Iconic Air</span>
+      <span class="lw">CPI</span>
+    </div>
   </div>
-</div>
+</section>
 
 <!-- THESIS -->
 <section class="thesis">
@@ -652,7 +674,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
   </div>
   <div class="wrap">
     <div class="pod reveal">
-      <div class="pod-card"><div class="pic">◇</div><div class="role">Lead</div><h3>Strategist</h3><p>Owns strategy and RevOps. Runs the diagnostic, sets the plan, and builds the revenue infrastructure underneath everything.</p><ul><li>Growth Constraint diagnosis</li><li>GTM and channel strategy</li><li>CRM and attribution architecture</li><li>Your main point of contact</li></ul></div>
+      <div class="pod-card"><div class="pic photo"><img src="assets/chalique.jpg" alt="Chalique Seabron"></div><div class="role">Founder · Lead</div><h3>Chalique Seabron</h3><p>Owns strategy and RevOps. Runs the diagnostic, sets the plan, and builds the revenue infrastructure underneath everything.</p><ul><li>Growth Constraint diagnosis</li><li>GTM and channel strategy</li><li>CRM and attribution architecture</li><li>Your main point of contact</li></ul></div>
       <div class="pod-card"><div class="pic">◇</div><div class="role">Execution</div><h3>Paid Media Manager</h3><p>Owns acquisition. Builds and runs the paid program across channels with a Refine Labs-style account structure built to drive pipeline, not impressions.</p><ul><li>Paid LinkedIn and Google</li><li>ABM campaign execution</li><li>Weekly optimization</li><li>Pipeline-based reporting</li></ul></div>
       <div class="pod-card"><div class="pic">◇</div><div class="role">Production</div><h3>Creative</h3><p>Owns the creative engine. Produces the ads, landing pages, and assets that carry your message, then refreshes them every month.</p><ul><li>16 creatives at launch</li><li>Monthly creative refresh</li><li>Landing pages and assets</li><li>Message and offer testing</li></ul></div>
     </div>
@@ -707,7 +729,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
 <footer>
   <div class="footer-inner">
     <div>
-      <div class="footer-logo">EVRO<span>N</span></div>
+      <div class="footer-logo">EVRON<span>.</span></div>
       <p class="footer-tag">Revenue Engineering for B2B SaaS. Diagnose the constraint, fix the system, scale the revenue.</p>
       <div class="footer-social">
       </div>
@@ -715,7 +737,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
     <div class="footer-col"><h4>Services</h4><a href="services.html">All Services</a><a href="service-diagnostic.html">Revenue Diagnostic</a><a href="service-revops.html">RevOps</a><a href="service-paid.html">Paid Acquisition</a><a href="service-abm.html">ABM</a><a href="service-creative.html">Creative</a></div>
     <div class="footer-col"><h4>Company</h4><a href="method.html">Method</a><a href="results.html">Results</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="careers.html">Careers</a></div>
     <div class="footer-col"><h4>Resources</h4><a href="resources.html">All Resources</a><a href="blog.html">Blog</a><a href="revenue-bytes.html">Revenue Bytes</a><a href="contact.html#quiz">Constraint Check</a></div>
-    <div class="footer-col"><h4>Get started</h4><a href="contact.html">Book a Call</a><a href="pricing.html">See Pricing</a><a href="mailto:hello@evron.marketing">hello@evron.marketing</a></div>
+    <div class="footer-col"><h4>Get started</h4><a href="contact.html">Book a strategy call</a><a href="pricing.html">See Pricing</a><a href="mailto:hello@evron.marketing">hello@evron.marketing</a></div>
   </div>
   <div class="footer-bottom">
     <span>&copy; 2026 Evron. Austin, TX. evron.marketing</span>

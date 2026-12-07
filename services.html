@@ -41,7 +41,10 @@ button { font-family:inherit; cursor:pointer; border:none; background:none; colo
 nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:0 40px; height:66px; border-bottom:1px solid transparent; transition:background .3s,border-color .3s,backdrop-filter .3s; }
 nav.scrolled, nav.solid { background:rgba(8,8,7,0.82); border-bottom-color:var(--border); backdrop-filter:blur(18px); }
 .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:18px; letter-spacing:0.05em; text-transform:uppercase; display:flex; align-items:center; gap:9px; }
-.nav-logo span { color:var(--accent); }
+.nav-logo .wm { color:var(--white); transition:text-shadow .3s ease; }
+.nav-logo .wm span { color:var(--accent); display:inline-block; transition:transform .4s cubic-bezier(.2,1.5,.4,1), text-shadow .4s ease; }
+.nav-logo:hover .wm { text-shadow:0 0 22px rgba(246,244,238,0.22); }
+.nav-logo:hover .wm span { transform:scale(1.6) translateY(-2px); text-shadow:0 0 16px rgba(245,147,10,0.95); }
 .nav-logo .dot { width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 12px var(--accent); animation:pulse 2.4s ease infinite; }
 .nav-links { display:flex; align-items:center; gap:30px; list-style:none; }
 .nav-links a { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted-2); transition:color .2s; position:relative; }
@@ -533,7 +536,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
 <body>
 
 <nav id="nav" class="solid">
-  <a href="index.html" class="nav-logo"><span class="dot"></span><span class="wm">EVRO<span>N</span></span></a>
+  <a href="index.html" class="nav-logo"><span class="wm">EVRON<span>.</span></span></a>
   <ul class="nav-links" id="navLinks">
     <li class="nav-dd"><a href="services.html" class="active">Services</a>
       <div class="nav-dd-menu">
@@ -557,7 +560,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
     </li>
     <li><a href="about.html">About</a></li>
   </ul>
-  <a href="contact.html" class="nav-cta">Book a call</a>
+  <a href="contact.html" class="nav-cta">Book a strategy call</a>
   <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
 </nav>
 
@@ -584,7 +587,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
     </div>
     <div class="svc-block rev reveal">
       <div class="svc-info"><div class="badge">02 · Infrastructure</div><h3>RevOps and infrastructure</h3><div class="fit">Built or rebuilt before execution</div><p>The plumbing that makes everything else work. We configure your CRM, build the pipeline stages, connect multi-touch attribution, and make sure data flows so every decision after this is based on truth, not guesswork.</p></div>
-      <div class="svc-list"><h4>Deliverables</h4><ul><li><span class="ck">→</span> CRM configuration (HubSpot or Salesforce)</li><li><span class="ck">→</span> Pipeline stages and lifecycle setup</li><li><span class="ck">→</span> Multi-touch attribution (Dreamdata)</li><li><span class="ck">→</span> Lead routing and qualification logic</li><li><span class="ck">→</span> Live dashboards (Databox)</li></ul></div>
+      <div class="svc-list"><h4>Deliverables</h4><ul><li><span class="ck">→</span> CRM configuration (your CRM)</li><li><span class="ck">→</span> Pipeline stages and lifecycle setup</li><li><span class="ck">→</span> Multi-touch attribution</li><li><span class="ck">→</span> Lead routing and qualification logic</li><li><span class="ck">→</span> Live dashboards</li></ul></div>
     </div>
     <div class="svc-block reveal">
       <div class="svc-info"><div class="badge">03 · Acquisition</div><h3>Paid media acquisition</h3><div class="fit">Pipeline, not impressions</div><p>A paid program built on a Refine Labs-style account structure: 16 creatives at launch across four campaign layers. We kill underperformers fast and scale winners, measured against pipeline and revenue, not vanity metrics.</p></div>
@@ -592,7 +595,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
     </div>
     <div class="svc-block rev reveal">
       <div class="svc-info"><div class="badge">04 · ABM</div><h3>Account-based programs</h3><div class="fit">For the accounts that matter most</div><p>When the constraint is qualification or fit, volume isn't the answer. We build the target list from your real ICP, then run coordinated paid and outbound motion against the accounts that can actually close.</p></div>
-      <div class="svc-list"><h4>Deliverables</h4><ul><li><span class="ck">→</span> ICP-built target account list (Clay, Apollo)</li><li><span class="ck">→</span> Coordinated paid and outbound sequences</li><li><span class="ck">→</span> Engaged account tracking (Dreamdata)</li><li><span class="ck">→</span> Sales and marketing alignment</li><li><span class="ck">→</span> Account-level pipeline reporting</li></ul></div>
+      <div class="svc-list"><h4>Deliverables</h4><ul><li><span class="ck">→</span> ICP-built target account list</li><li><span class="ck">→</span> Coordinated paid and outbound sequences</li><li><span class="ck">→</span> Engaged account tracking</li><li><span class="ck">→</span> Sales and marketing alignment</li><li><span class="ck">→</span> Account-level pipeline reporting</li></ul></div>
     </div>
     <div class="svc-block reveal">
       <div class="svc-info"><div class="badge">05 · Creative</div><h3>Creative production</h3><div class="fit">The engine that carries the message</div><p>Strong targeting fails with weak creative. Our Creative Director produces the ads, landing pages, and assets that make people stop, then refreshes them monthly so performance never decays.</p></div>
@@ -659,7 +662,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
 <footer>
   <div class="footer-inner">
     <div>
-      <div class="footer-logo">EVRO<span>N</span></div>
+      <div class="footer-logo">EVRON<span>.</span></div>
       <p class="footer-tag">Revenue Engineering for B2B SaaS. Diagnose the constraint, fix the system, scale the revenue.</p>
       <div class="footer-social">
       </div>
@@ -667,7 +670,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
     <div class="footer-col"><h4>Services</h4><a href="services.html">All Services</a><a href="service-diagnostic.html">Revenue Diagnostic</a><a href="service-revops.html">RevOps</a><a href="service-paid.html">Paid Acquisition</a><a href="service-abm.html">ABM</a><a href="service-creative.html">Creative</a></div>
     <div class="footer-col"><h4>Company</h4><a href="method.html">Method</a><a href="results.html">Results</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="careers.html">Careers</a></div>
     <div class="footer-col"><h4>Resources</h4><a href="resources.html">All Resources</a><a href="blog.html">Blog</a><a href="revenue-bytes.html">Revenue Bytes</a><a href="contact.html#quiz">Constraint Check</a></div>
-    <div class="footer-col"><h4>Get started</h4><a href="contact.html">Book a Call</a><a href="pricing.html">See Pricing</a><a href="mailto:hello@evron.marketing">hello@evron.marketing</a></div>
+    <div class="footer-col"><h4>Get started</h4><a href="contact.html">Book a strategy call</a><a href="pricing.html">See Pricing</a><a href="mailto:hello@evron.marketing">hello@evron.marketing</a></div>
   </div>
   <div class="footer-bottom">
     <span>&copy; 2026 Evron. Austin, TX. evron.marketing</span>

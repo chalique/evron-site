@@ -41,7 +41,10 @@ button { font-family:inherit; cursor:pointer; border:none; background:none; colo
 nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:0 40px; height:66px; border-bottom:1px solid transparent; transition:background .3s,border-color .3s,backdrop-filter .3s; }
 nav.scrolled, nav.solid { background:rgba(8,8,7,0.82); border-bottom-color:var(--border); backdrop-filter:blur(18px); }
 .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:18px; letter-spacing:0.05em; text-transform:uppercase; display:flex; align-items:center; gap:9px; }
-.nav-logo span { color:var(--accent); }
+.nav-logo .wm { color:var(--white); transition:text-shadow .3s ease; }
+.nav-logo .wm span { color:var(--accent); display:inline-block; transition:transform .4s cubic-bezier(.2,1.5,.4,1), text-shadow .4s ease; }
+.nav-logo:hover .wm { text-shadow:0 0 22px rgba(246,244,238,0.22); }
+.nav-logo:hover .wm span { transform:scale(1.6) translateY(-2px); text-shadow:0 0 16px rgba(245,147,10,0.95); }
 .nav-logo .dot { width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 12px var(--accent); animation:pulse 2.4s ease infinite; }
 .nav-links { display:flex; align-items:center; gap:30px; list-style:none; }
 .nav-links a { font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted-2); transition:color .2s; position:relative; }
@@ -532,7 +535,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
 </head>
 <body>
 <nav id="nav" class="solid">
-  <a href="index.html" class="nav-logo"><span class="dot"></span><span class="wm">EVRO<span>N</span></span></a>
+  <a href="index.html" class="nav-logo"><span class="wm">EVRON<span>.</span></span></a>
   <ul class="nav-links" id="navLinks">
     <li class="nav-dd"><a href="services.html" class="active">Services</a>
       <div class="nav-dd-menu">
@@ -556,7 +559,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
     </li>
     <li><a href="about.html">About</a></li>
   </ul>
-  <a href="contact.html" class="nav-cta">Book a call</a>
+  <a href="contact.html" class="nav-cta">Book a strategy call</a>
   <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
 </nav>
 <section class="page-hero">
@@ -582,11 +585,11 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
 </section>
 <section class="section">
   <div class="section-head center reveal"><div class="eyebrow">What you get</div><h2 class="section-title">Deliverables.</h2></div>
-  <div class="deliverlist reveal"><div class="di"><span class="ck">→</span><div><strong>CRM configuration</strong><br>HubSpot or Salesforce, set up to reflect how revenue actually works.</div></div>
+  <div class="deliverlist reveal"><div class="di"><span class="ck">→</span><div><strong>CRM configuration</strong><br>Your CRM, set up to reflect how revenue actually works.</div></div>
 <div class="di"><span class="ck">→</span><div><strong>Pipeline & lifecycle</strong><br>Stages and lifecycle logic that match your real sales motion.</div></div>
-<div class="di"><span class="ck">→</span><div><strong>Multi-touch attribution</strong><br>Dreamdata connected and validated against reality.</div></div>
+<div class="di"><span class="ck">→</span><div><strong>Multi-touch attribution</strong><br>Multi-touch attribution connected and validated against reality.</div></div>
 <div class="di"><span class="ck">→</span><div><strong>Lead routing & qualification</strong><br>Logic that gets the right leads to the right place fast.</div></div>
-<div class="di"><span class="ck">→</span><div><strong>Live dashboards</strong><br>Databox dashboards your whole team can trust.</div></div></div>
+<div class="di"><span class="ck">→</span><div><strong>Live dashboards</strong><br>Live dashboards your whole team can trust.</div></div></div>
 </section>
 <section class="section alt">
   <div class="section-head center reveal"><div class="eyebrow">The rest of the system</div><h2 class="section-title">Explore other <span class="it">services.</span></h2><p class="section-desc">Every service is stronger as part of the whole. They run as one integrated engagement.</p></div>
@@ -603,7 +606,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
 <footer>
   <div class="footer-inner">
     <div>
-      <div class="footer-logo">EVRO<span>N</span></div>
+      <div class="footer-logo">EVRON<span>.</span></div>
       <p class="footer-tag">Revenue Engineering for B2B SaaS. Diagnose the constraint, fix the system, scale the revenue.</p>
       <div class="footer-social">
       </div>
@@ -611,7 +614,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
     <div class="footer-col"><h4>Services</h4><a href="services.html">All Services</a><a href="service-diagnostic.html">Revenue Diagnostic</a><a href="service-revops.html">RevOps</a><a href="service-paid.html">Paid Acquisition</a><a href="service-abm.html">ABM</a><a href="service-creative.html">Creative</a></div>
     <div class="footer-col"><h4>Company</h4><a href="method.html">Method</a><a href="results.html">Results</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="careers.html">Careers</a></div>
     <div class="footer-col"><h4>Resources</h4><a href="resources.html">All Resources</a><a href="blog.html">Blog</a><a href="revenue-bytes.html">Revenue Bytes</a><a href="contact.html#quiz">Constraint Check</a></div>
-    <div class="footer-col"><h4>Get started</h4><a href="contact.html">Book a Call</a><a href="pricing.html">See Pricing</a><a href="mailto:hello@evron.marketing">hello@evron.marketing</a></div>
+    <div class="footer-col"><h4>Get started</h4><a href="contact.html">Book a strategy call</a><a href="pricing.html">See Pricing</a><a href="mailto:hello@evron.marketing">hello@evron.marketing</a></div>
   </div>
   <div class="footer-bottom">
     <span>&copy; 2026 Evron. Austin, TX. evron.marketing</span>
