@@ -423,7 +423,8 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
 
 /* ============ NAV DROPDOWN ============ */
 .nav-dd { position:relative; }
-.nav-dd > a::after { content:' ▾'; font-size:8px; opacity:.6; }
+.nav-dd > a { display:inline-flex; align-items:center; gap:8px; }
+.nav-dd > a::before { content:''; order:2; width:5px; height:5px; border-right:1px solid currentColor; border-bottom:1px solid currentColor; transform:translateY(-2px) rotate(45deg); opacity:.7; }
 .nav-dd-menu { position:absolute; top:calc(100% + 16px); left:50%; transform:translateX(-50%) translateY(8px); background:var(--bg-2); border:1px solid var(--border-2); min-width:250px; padding:8px; opacity:0; visibility:hidden; transition:opacity .2s,transform .2s,visibility .2s; box-shadow:0 20px 50px rgba(0,0,0,.5); }
 .nav-dd:hover .nav-dd-menu { opacity:1; visibility:visible; transform:translateX(-50%) translateY(0); }
 .nav-dd-menu::before { content:''; position:absolute; top:-16px; left:0; right:0; height:16px; }
@@ -651,6 +652,23 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
   .hx-logo-row{grid-template-columns:repeat(2,1fr)} .hx-logo-row span:nth-child(2n){border-right:none} .hx-logo-row span:nth-child(4n){border-right:none}
   .hx-row,.hx-bracket{grid-template-columns:84px 1fr 44px;gap:10px} .hx-diag{padding:20px 16px} .hx-stat{padding:24px 18px}
 }
+
+/* ===== HOME v2.1 craft pass ===== */
+.hx-h1-sub { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(22px,2.5vw,34px); letter-spacing:-.02em; color:var(--muted-2); margin-top:18px; display:flex; align-items:center; gap:14px; }
+.hx-h1-sub::before { content:''; width:34px; height:1px; background:var(--accent); box-shadow:0 0 10px var(--accent); }
+.hx-diag { overflow:hidden; }
+.hx-diag::after { content:''; position:absolute; left:0; right:0; top:10%; height:1px; background:linear-gradient(90deg,transparent,var(--accent),transparent); box-shadow:0 0 14px var(--accent); opacity:0; animation:hxscan 2.1s cubic-bezier(.4,0,.2,1) .5s 1 both; pointer-events:none; }
+@keyframes hxscan { 0%{top:12%;opacity:0} 12%{opacity:.9} 88%{opacity:.9} 100%{top:94%;opacity:0} }
+.hx-row.bad { position:relative; }
+.hx-row.bad::before { content:''; position:absolute; inset:0; border:1px solid rgba(255,77,77,.4); border-radius:2px; opacity:0; animation:hxbad 2.4s ease-in-out 2.4s infinite; pointer-events:none; }
+@keyframes hxbad { 0%,100%{opacity:0} 50%{opacity:1} }
+.hx-dfoot .red, .hx-dfoot .org { animation:hxin .6s ease 2.5s both; }
+@keyframes hxin { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+.pod-card .pic.mono { clip-path:none; border-radius:50%; background:var(--surface-2); border:1px solid var(--border-2); font-family:'Syne',sans-serif; font-weight:800; font-size:15px; letter-spacing:.02em; color:var(--accent); }
+.spot-host { position:relative; }
+.spotlight { position:absolute; inset:0; pointer-events:none; border-radius:inherit; background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(245,147,10,.09),transparent 62%); opacity:0; transition:opacity .35s ease; z-index:0; }
+@media (hover:hover){ .spot-host:hover .spotlight { opacity:1; } }
+@media (prefers-reduced-motion:reduce){ .hx-diag::after,.hx-row.bad::before,.pd{animation:none!important} .hx-fill,.hx-dfoot .red,.hx-dfoot .org{animation:none!important} }
 </style>
 <!-- HubSpot tracking (portal 248238676) -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/248238676.js"></script>
@@ -696,7 +714,8 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
   <div class="hx-hero-grid">
     <div class="reveal">
       <div class="hx-tag"><span class="pd"></span>Revenue Engineering for B2B SaaS</div>
-      <h1 class="hx-h1">Fix the<br><span class="it">constraint.</span><br><span class="mu">Scale the revenue.</span></h1>
+      <h1 class="hx-h1">Fix the<br><span class="it">constraint.</span></h1>
+      <div class="hx-h1-sub">Then scale the revenue.</div>
       <p class="hx-sub">Most B2B SaaS companies don't have a spending problem. They have a system problem. We find the one constraint holding revenue back, rebuild the system around it, then scale acquisition.</p>
       <div class="hx-actions">
         <a href="contact.html" class="btn btn-primary">Book a strategy call <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -706,11 +725,11 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
     <div class="hx-diag reveal">
       <div class="hx-diag-top"><span><span class="pd"></span>Funnel diagnostic</span><span class="hx-chip">Illustrative</span></div>
       <div class="hx-bracket"><span>Stage</span><span><span>Conversion vs benchmark</span></span><span style="text-align:right">Rate</span></div>
-<div class="hx-row"><div class="st">Visitor → Lead</div><div class="hx-track"><div class="hx-fill" style="width:100%;animation-delay:0.00s"></div><div class="hx-bench"></div></div><div class="val">2.4%</div></div>
-<div class="hx-row"><div class="st">Lead → MQL</div><div class="hx-track"><div class="hx-fill" style="width:86%;animation-delay:0.15s"></div><div class="hx-bench"></div></div><div class="val">31%</div></div>
-<div class="hx-row bad"><div class="st">MQL → SQL</div><div class="hx-track"><div class="hx-fill" style="width:30%;animation-delay:0.30s"></div><div class="hx-bench"></div></div><div class="val">9%</div></div>
-<div class="hx-row"><div class="st">SQL → Opp</div><div class="hx-track"><div class="hx-fill" style="width:88%;animation-delay:0.45s"></div><div class="hx-bench"></div></div><div class="val">58%</div></div>
-<div class="hx-row"><div class="st">Opp → Won</div><div class="hx-track"><div class="hx-fill" style="width:92%;animation-delay:0.60s"></div><div class="hx-bench"></div></div><div class="val">22%</div></div>
+<div class="hx-row"><div class="st">Visitor → Lead</div><div class="hx-track"><div class="hx-fill" style="width:100%;animation-delay:0.00s"></div><div class="hx-bench"></div></div><div class="val" data-count="2.4" data-suffix="%">2.4%</div></div>
+<div class="hx-row"><div class="st">Lead → MQL</div><div class="hx-track"><div class="hx-fill" style="width:86%;animation-delay:0.15s"></div><div class="hx-bench"></div></div><div class="val" data-count="31" data-suffix="%">31%</div></div>
+<div class="hx-row bad"><div class="st">MQL → SQL</div><div class="hx-track"><div class="hx-fill" style="width:30%;animation-delay:0.30s"></div><div class="hx-bench"></div></div><div class="val" data-count="9" data-suffix="%">9%</div></div>
+<div class="hx-row"><div class="st">SQL → Opp</div><div class="hx-track"><div class="hx-fill" style="width:88%;animation-delay:0.45s"></div><div class="hx-bench"></div></div><div class="val" data-count="58" data-suffix="%">58%</div></div>
+<div class="hx-row"><div class="st">Opp → Won</div><div class="hx-track"><div class="hx-fill" style="width:92%;animation-delay:0.60s"></div><div class="hx-bench"></div></div><div class="val" data-count="22" data-suffix="%">22%</div></div>
       <div class="hx-legend"><span><i></i>Benchmark</span><span><b></b>Primary constraint</span></div>
       <div class="hx-dfoot">
         <div><div class="k">Constraint found</div><div class="v red">Qualification</div></div>
@@ -800,8 +819,8 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
     </div>
     <div class="pod reveal">
       <div class="pod-card"><div class="pic photo"><img src="assets/chalique.jpg" alt="Chalique Seabron"></div><div class="role">Founder · Lead</div><h3>Chalique Seabron</h3><p>Owns strategy and RevOps. Runs the diagnostic, sets the plan, and builds the revenue infrastructure underneath everything.</p><ul><li>Growth Constraint diagnosis</li><li>GTM and channel strategy</li><li>CRM and attribution architecture</li><li>Your main point of contact</li></ul></div>
-      <div class="pod-card"><div class="pic">◇</div><div class="role">Execution</div><h3>Paid Media Manager</h3><p>Owns acquisition. Builds and runs the paid program across channels with a Refine Labs-style account structure built to drive pipeline, not impressions.</p><ul><li>Paid LinkedIn and Google</li><li>ABM campaign execution</li><li>Weekly optimization</li><li>Pipeline-based reporting</li></ul></div>
-      <div class="pod-card"><div class="pic">◇</div><div class="role">Production</div><h3>Creative</h3><p>Owns the creative engine. Produces the ads, landing pages, and assets that carry your message, then refreshes them every month.</p><ul><li>16 creatives at launch</li><li>Monthly creative refresh</li><li>Landing pages and assets</li><li>Message and offer testing</li></ul></div>
+      <div class="pod-card"><div class="pic mono">PM</div><div class="role">Execution</div><h3>Paid Media Manager</h3><p>Owns acquisition. Builds and runs the paid program across channels with a Refine Labs-style account structure built to drive pipeline, not impressions.</p><ul><li>Paid LinkedIn and Google</li><li>ABM campaign execution</li><li>Weekly optimization</li><li>Pipeline-based reporting</li></ul></div>
+      <div class="pod-card"><div class="pic mono">CD</div><div class="role">Production</div><h3>Creative</h3><p>Owns the creative engine. Produces the ads, landing pages, and assets that carry your message, then refreshes them every month.</p><ul><li>16 creatives at launch</li><li>Monthly creative refresh</li><li>Landing pages and assets</li><li>Message and offer testing</li></ul></div>
     </div>
   </div>
 </section>
@@ -1053,6 +1072,17 @@ if (qbody) {
   renderQuestion();
 }
 
+</script>
+<script>
+/* cursor spotlight on home panels */
+(function(){
+  if(!window.matchMedia('(hover:hover)').matches) return;
+  document.querySelectorAll('.hx-diag,.hx-card,.hx-step,.hx-stat,.pod-card,.case,.hx-price').forEach(function(el){
+    el.classList.add('spot-host');
+    var s=document.createElement('span'); s.className='spotlight'; el.insertBefore(s, el.firstChild);
+    el.addEventListener('mousemove',function(e){ var r=el.getBoundingClientRect(); el.style.setProperty('--mx',(e.clientX-r.left)+'px'); el.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+  });
+})();
 </script>
 </body>
 </html>
