@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pricing · Evron Revenue Engineering</title>
-<meta name="description" content="Transparent pricing for Evron's Revenue Engineering engagements. A free diagnostic call, a low-risk paid audit, and two retainer tiers for B2B SaaS.">
+<meta name="description" content="Evron pricing: a Revenue Engineering retainer starting at $12k/month, with paid media, creative, ABM, and lifecycle add-ons scoped to your plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -240,6 +240,7 @@ nav.scrolled, nav.solid { background:rgba(8,8,7,0.82); border-bottom-color:var(-
 
 /* PRICING */
 .pricing { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); max-width:var(--maxw); margin:0 auto; }
+.pricing.two { grid-template-columns:1.15fr 1fr; max-width:1040px; }
 .price-card { background:var(--surface); padding:44px 36px; position:relative; overflow:hidden; display:flex; flex-direction:column; }
 .price-card.feat { background:var(--surface-2); border-top:2px solid var(--accent); }
 .price-card .sglow { position:absolute; inset:0; background:radial-gradient(ellipse at top left,rgba(245,147,10,0.06),transparent 60%); pointer-events:none; }
@@ -385,6 +386,7 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
 
 /* RESPONSIVE */
 @media (max-width:980px){
+  .pricing.two{grid-template-columns:1fr}
   nav{padding:0 20px} .nav-links{position:fixed;top:66px;left:0;right:0;background:var(--bg-2);flex-direction:column;gap:0;padding:0;max-height:0;overflow:hidden;transition:max-height .3s;border-bottom:1px solid var(--border)}
   .nav-links.open{max-height:400px} .nav-links li{width:100%;border-bottom:1px solid var(--border)} .nav-links a{display:block;padding:18px 20px}
   .nav-toggle{display:flex}
@@ -566,115 +568,73 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
   <div class="wrap">
     <div class="crumb"><a href="index.html">Home</a> / Pricing</div>
     <h1>Pricing, in<br><span class="it">the open.</span></h1>
-    <p class="ph-sub">Most agencies make you sit through two calls before they'll tell you a number. We don't. Here's what an engagement costs, structured so you can self-qualify before we ever talk. Confident firms publish their pricing.</p>
+    <p class="ph-sub">Most agencies make you sit through two calls before they'll tell you a number. We don't. Every engagement starts from the same base retainer, then we add only what your revenue system actually needs.</p>
   </div>
 </section>
 
 <!-- PRICING CARDS -->
 <section class="section">
   <div class="wrap">
-    <div class="pricing reveal">
-      <div class="price-card">
-        <div class="sglow"></div>
-        <div class="ptier">Revenue Diagnostic</div>
-        <div class="pfit">Start here · any stage</div>
-        <div class="pamt"><span class="from">No cost</span>Free</div>
-        <div class="pnote">A 45-minute working session. We map your funnel and surface your likely primary constraint. No pitch, no obligation.</div>
-        <ul>
-          <li><span class="ck">→</span> Live funnel and constraint review</li>
-          <li><span class="ck">→</span> Primary constraint hypothesis</li>
-          <li><span class="ck">→</span> Honest read on whether we can help</li>
-          <li><span class="ck">→</span> No commitment required</li>
-        </ul>
-        <a href="contact.html" class="btn btn-ghost">Book the call</a>
-      </div>
-
+    <div class="pricing two reveal">
       <div class="price-card feat">
         <div class="sglow"></div>
-        <div class="ptier">Evron Core</div>
-        <div class="pfit">$10M to $50M ARR · flagship</div>
-        <div class="pamt"><span class="from">From</span>$15k<span class="per">/mo</span></div>
-        <div class="pnote">The full six-phase Revenue Engineering engagement, run by your dedicated three-person senior pod. Initial 90-day term, then ongoing.</div>
+        <div class="ptier">Revenue Engineering Retainer</div>
+        <div class="pfit">B2B SaaS · $10M to $50M ARR</div>
+        <div class="pamt"><span class="from">Starting at</span>$12k<span class="per">/mo</span></div>
+        <div class="pnote">The base engagement, run by your dedicated three-person senior pod. We diagnose the system, rebuild the infrastructure, and own the strategy. The final number depends on scope and is confirmed before you sign.</div>
         <ul>
-          <li><span class="ck">→</span> Full Growth Constraint Engine diagnostic</li>
+          <li><span class="ck">→</span> Growth Constraint Engine diagnostic (phase one, right after you sign)</li>
+          <li><span class="ck">→</span> GTM, ICP, and channel strategy</li>
           <li><span class="ck">→</span> RevOps infrastructure audit and rebuild</li>
+          <li><span class="ck">→</span> Full attribution stack (Dreamdata + Databox)</li>
+          <li><span class="ck">→</span> Monthly Coefficient deep-dive reporting</li>
+          <li><span class="ck">→</span> Dedicated 3-person pod, no junior hand-offs</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary">Book a strategy call</a>
+      </div>
+
+      <div class="price-card">
+        <div class="sglow"></div>
+        <div class="ptier">Add-ons</div>
+        <div class="pfit">Scoped to your plan</div>
+        <div class="pamt"><span class="from">Priced by scope</span>Custom</div>
+        <div class="pnote">Layered on top of the base retainer once the diagnostic shows where the constraint is. You only add what moves the number.</div>
+        <ul>
           <li><span class="ck">→</span> Paid acquisition (LinkedIn + Google)</li>
           <li><span class="ck">→</span> ABM program design and execution</li>
           <li><span class="ck">→</span> Creative production + monthly refresh</li>
-          <li><span class="ck">→</span> Full attribution stack (Dreamdata + Databox)</li>
-          <li><span class="ck">→</span> Dedicated 3-person pod</li>
-          <li><span class="ck">→</span> Monthly Coefficient deep-dive reporting</li>
+          <li><span class="ck">→</span> Email and lifecycle programs</li>
+          <li><span class="ck">→</span> Landing pages and conversion</li>
+          <li><span class="ck">→</span> SEO direction</li>
         </ul>
-        <a href="contact.html" class="btn btn-primary">Apply for Core</a>
-      </div>
-
-      <div class="price-card">
-        <div class="sglow"></div>
-        <div class="ptier">Evron Foundations</div>
-        <div class="pfit">Under $3M ARR · entry tier</div>
-        <div class="pamt"><span class="from">From</span>$6.5k<span class="per">/mo</span></div>
-        <div class="pnote">Dual-track: demand gen execution plus a monthly infrastructure build. Generate pipeline and build the system at once. Graduation review at $5M ARR.</div>
-        <ul>
-          <li><span class="ck">→</span> Revenue diagnostic and constraint ID</li>
-          <li><span class="ck">→</span> Demand gen execution (paid LinkedIn + Google)</li>
-          <li><span class="ck">→</span> Monthly RevOps infrastructure build</li>
-          <li><span class="ck">→</span> Attribution setup (Dreamdata)</li>
-          <li><span class="ck">→</span> Live dashboard (Databox)</li>
-          <li><span class="ck">→</span> Dedicated 3-person pod</li>
-          <li><span class="ck">→</span> Graduation review at $5M ARR</li>
-        </ul>
-        <a href="contact.html" class="btn btn-ghost">Apply for Foundations</a>
+        <a href="services.html" class="btn btn-ghost">See all services</a>
       </div>
     </div>
 
     <p class="reveal" style="text-align:center;color:var(--muted-2);font-size:12px;margin-top:32px;max-width:640px;margin-left:auto;margin-right:auto;line-height:1.8;">
-      Above $50M ARR or need something custom? <a href="contact.html" class="acc">Let's talk.</a> Final pricing depends on scope, channels, and ad spend managed. Everything above is your starting floor, confirmed in the diagnostic.
+      Above $50M ARR, or earlier stage with a complex system? <a href="contact.html" class="acc">Let's talk.</a> Ad spend is always separate and goes directly to the platforms.
     </p>
   </div>
 </section>
 
-<!-- LOW RISK ENTRY -->
+<!-- HOW THE PRICE IS BUILT -->
 <section class="section alt">
   <div class="section-head center reveal">
-    <div class="eyebrow">Lower the risk</div>
-    <h2 class="section-title">Not ready for a<br>retainer? <span class="it">Start with an audit.</span></h2>
-    <p class="section-desc">If you want proof before commitment, engage us for a one-time paid Revenue Audit. You get the full diagnostic, the constraint analysis, and the 30-60-90 plan as a standalone deliverable. If you move into Core or Foundations within 30 days, the full audit fee is credited toward your engagement.</p>
-  </div>
-  <div class="wrap" style="max-width:560px;">
-    <div class="price-card reveal" style="border:1px solid var(--border-2);">
-      <div class="sglow"></div>
-      <div class="ptier">Revenue Audit Sprint</div>
-      <div class="pfit">One-time · fully credited</div>
-      <div class="pamt"><span class="from">One-time</span>$7,500</div>
-      <div class="pnote">A complete diagnostic engagement delivered as a standalone project. Credited in full toward Core or Foundations if you proceed within 30 days.</div>
-      <ul>
-        <li><span class="ck">→</span> Full Growth Constraint Engine diagnostic</li>
-        <li><span class="ck">→</span> Funnel, CRM, and attribution audit</li>
-        <li><span class="ck">→</span> Primary and secondary constraint analysis</li>
-        <li><span class="ck">→</span> 30-60-90 day action plan you can run yourself</li>
-        <li><span class="ck">→</span> Live readout session with the strategist</li>
-      </ul>
-      <a href="contact.html" class="btn btn-primary" style="justify-content:center;">Start with an audit</a>
-    </div>
-  </div>
-</section>
-
-<!-- COMPARISON -->
-<section class="section">
-  <div class="section-head center reveal">
-    <div class="eyebrow">Side by side</div>
-    <h2 class="section-title">What's in <span class="it">each.</span></h2>
+    <div class="eyebrow">How the price is built</div>
+    <h2 class="section-title">Base, then <span class="it">add-ons.</span></h2>
   </div>
   <div class="compare reveal">
-    <div class="compare-row head"><div class="compare-cell">Capability</div><div class="compare-cell feat">Core</div><div class="compare-cell">Foundations</div></div>
-    <div class="compare-row"><div class="compare-cell">Growth Constraint diagnostic</div><div class="compare-cell"><span class="yes">Included</span></div><div class="compare-cell"><span class="yes">Included</span></div></div>
-    <div class="compare-row"><div class="compare-cell">RevOps infrastructure</div><div class="compare-cell"><span class="yes">Full rebuild</span></div><div class="compare-cell"><span class="yes">Monthly build</span></div></div>
-    <div class="compare-row"><div class="compare-cell">Paid acquisition</div><div class="compare-cell"><span class="yes">Multi-channel</span></div><div class="compare-cell"><span class="yes">LinkedIn + Google</span></div></div>
-    <div class="compare-row"><div class="compare-cell">ABM program</div><div class="compare-cell"><span class="yes">Included</span></div><div class="compare-cell"><span class="no">Add-on</span></div></div>
-    <div class="compare-row"><div class="compare-cell">Creative production</div><div class="compare-cell"><span class="yes">16 + monthly refresh</span></div><div class="compare-cell"><span class="yes">Core set + refresh</span></div></div>
-    <div class="compare-row"><div class="compare-cell">Attribution stack</div><div class="compare-cell"><span class="yes">Dreamdata + Databox</span></div><div class="compare-cell"><span class="yes">Dreamdata</span></div></div>
-    <div class="compare-row"><div class="compare-cell">Dedicated 3-person pod</div><div class="compare-cell"><span class="yes">Yes</span></div><div class="compare-cell"><span class="yes">Yes</span></div></div>
-    <div class="compare-row"><div class="compare-cell">Reporting cadence</div><div class="compare-cell"><span class="yes">Monthly deep-dive</span></div><div class="compare-cell"><span class="yes">Monthly</span></div></div>
+    <div class="compare-row head"><div class="compare-cell">Capability</div><div class="compare-cell feat">Base retainer</div><div class="compare-cell">Add-on</div></div>
+    <div class="compare-row"><div class="compare-cell">Growth Constraint diagnostic</div><div class="compare-cell"><span class="yes">Included</span></div><div class="compare-cell"><span class="no">—</span></div></div>
+    <div class="compare-row"><div class="compare-cell">GTM and channel strategy</div><div class="compare-cell"><span class="yes">Included</span></div><div class="compare-cell"><span class="no">—</span></div></div>
+    <div class="compare-row"><div class="compare-cell">RevOps infrastructure</div><div class="compare-cell"><span class="yes">Included</span></div><div class="compare-cell"><span class="no">—</span></div></div>
+    <div class="compare-row"><div class="compare-cell">Attribution stack</div><div class="compare-cell"><span class="yes">Included</span></div><div class="compare-cell"><span class="no">—</span></div></div>
+    <div class="compare-row"><div class="compare-cell">Monthly reporting</div><div class="compare-cell"><span class="yes">Included</span></div><div class="compare-cell"><span class="no">—</span></div></div>
+    <div class="compare-row"><div class="compare-cell">Dedicated 3-person pod</div><div class="compare-cell"><span class="yes">Included</span></div><div class="compare-cell"><span class="no">—</span></div></div>
+    <div class="compare-row"><div class="compare-cell">Paid acquisition</div><div class="compare-cell"><span class="no">—</span></div><div class="compare-cell"><span class="yes">Available</span></div></div>
+    <div class="compare-row"><div class="compare-cell">ABM program</div><div class="compare-cell"><span class="no">—</span></div><div class="compare-cell"><span class="yes">Available</span></div></div>
+    <div class="compare-row"><div class="compare-cell">Creative production</div><div class="compare-cell"><span class="no">—</span></div><div class="compare-cell"><span class="yes">Available</span></div></div>
+    <div class="compare-row"><div class="compare-cell">Email and lifecycle</div><div class="compare-cell"><span class="no">—</span></div><div class="compare-cell"><span class="yes">Available</span></div></div>
   </div>
 </section>
 
@@ -685,11 +645,11 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
     <h2 class="section-title">The fine print,<br><span class="it">in plain words.</span></h2>
   </div>
   <div class="faq reveal">
-    <div class="faq-item"><button class="faq-q">Is ad spend included in the retainer?<span class="ic">+</span></button><div class="faq-a"><p>No. The retainer covers strategy, infrastructure, execution, and creative. Your media budget is separate and goes directly to the platforms. We'll recommend a starting spend based on your constraint and goals during the diagnostic.</p></div></div>
-    <div class="faq-item"><button class="faq-q">What's the contract term?<span class="ic">+</span></button><div class="faq-a"><p>Core starts with a 90-day initial term so we can complete the diagnostic and first execution cycle, then continues month to month. We'd rather earn the renewal than lock you in. Foundations works the same way.</p></div></div>
-    <div class="faq-item"><button class="faq-q">Why publish pricing when competitors don't?<span class="ic">+</span></button><div class="faq-a"><p>Because hiding it wastes everyone's time and signals that the number is negotiable based on how much you look like you can pay. Ours isn't. Transparent pricing lets you self-qualify, so the calls we do take are with the right companies.</p></div></div>
-    <div class="faq-item"><button class="faq-q">What if my ARR is between tiers?<span class="ic">+</span></button><div class="faq-a"><p>The ARR ranges are guidance, not gates. The diagnostic determines the right fit. If you're a $5M company with a complex system, Core may suit you better. We'll be honest about it.</p></div></div>
-    <div class="faq-item"><button class="faq-q">Do you offer any guarantee?<span class="ic">+</span></button><div class="faq-a"><p>The diagnostic delivers value on its own, that's why the audit is creditable. We don't promise a specific revenue number, because anyone who does is guessing. What we commit to is owning the outcome, reporting honestly, and killing what doesn't work fast.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Is ad spend included in the retainer?<span class="ic">+</span></button><div class="faq-a"><p>No. The retainer covers strategy, infrastructure, and the work itself. Your media budget is separate and goes directly to the platforms. We'll recommend a starting spend once the diagnostic shows where the constraint is.</p></div></div>
+    <div class="faq-item"><button class="faq-q">What's the contract term?<span class="ic">+</span></button><div class="faq-a"><p>Month to month. We'd rather earn the renewal than lock you in. Either side can end the engagement with 30 days' notice.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Why publish a number at all?<span class="ic">+</span></button><div class="faq-a"><p>So you can self-qualify before we ever talk. $12k a month is where the base retainer starts. Where it lands depends on scope, channels, creative volume, and ad spend managed, and we'll walk through it with you on the strategy call.</p></div></div>
+    <div class="faq-item"><button class="faq-q">When does the diagnostic happen?<span class="ic">+</span></button><div class="faq-a"><p>Right after you sign. It's phase one of every engagement, and it's where much of the work gets done: CRM, funnel, attribution, and ICP fit mapped against the seven constraint categories before a dollar of spend goes live.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Do you offer any guarantee?<span class="ic">+</span></button><div class="faq-a"><p>We don't promise a specific revenue number, because anyone who does is guessing. What we commit to is owning the outcome, reporting honestly, and killing what doesn't work fast.</p></div></div>
   </div>
 </section>
 
@@ -697,8 +657,8 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
 <section class="final">
   <div class="final-glow"></div>
   <h2>Know the number.<br><span class="acc">Book the call.</span></h2>
-  <p>Start with the free diagnostic. If it's a fit, you already know what it costs.</p>
-  <div class="final-actions"><a href="contact.html" class="btn btn-primary">Book the diagnostic <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="services.html" class="btn btn-ghost">What's included</a></div>
+  <p>Book a strategy call. If it's a fit, you already know where pricing starts.</p>
+  <div class="final-actions"><a href="contact.html" class="btn btn-primary">Book a strategy call <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="services.html" class="btn btn-ghost">What's included</a></div>
 </section>
 
 <footer>
@@ -707,19 +667,15 @@ footer { padding:56px 40px 40px; border-top:1px solid var(--border); position:re
       <div class="footer-logo">EVRO<span>N</span></div>
       <p class="footer-tag">Revenue Engineering for B2B SaaS. Diagnose the constraint, fix the system, scale the revenue.</p>
       <div class="footer-social">
-        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 18.34V9.99H5.67v8.35h2.67zM7 8.8a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1zm11.34 9.54v-4.93c0-2.55-1.36-3.74-3.18-3.74-1.47 0-2.12.81-2.49 1.38V9.99h-2.67v8.35h2.67v-4.66c0-.25.02-.49.09-.67.2-.49.65-1 1.4-1 .98 0 1.38.75 1.38 1.85v4.48h2.67z"/></svg></a>
-        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9l-5.4-7-6.2 7H1.7l8-9.2L.9 2h7.1l4.9 6.5L18.9 2zm-1.2 18h1.9L7.4 4H5.4l12.3 16z"/></svg></a>
-        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.7.4-4.7zM9.8 15V9l5.2 3-5.2 3z"/></svg></a>
-        <a href="#" aria-label="Spotify"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.6.6 0 0 1-.86.2c-2.35-1.43-5.3-1.76-8.79-.96a.62.62 0 1 1-.28-1.2c3.8-.88 7.08-.5 9.72 1.1.3.18.4.57.21.86zm1.23-2.74a.78.78 0 0 1-1.08.26c-2.7-1.66-6.8-2.14-9.99-1.18a.78.78 0 1 1-.45-1.49c3.64-1.1 8.16-.56 11.26 1.34.37.22.49.7.26 1.07zm.1-2.85C14.78 8.95 9.4 8.76 6.3 9.7a.94.94 0 1 1-.54-1.8c3.56-1.08 9.5-.87 13.25 1.36a.94.94 0 0 1-.96 1.6z"/></svg></a>
       </div>
     </div>
     <div class="footer-col"><h4>Services</h4><a href="services.html">All Services</a><a href="service-diagnostic.html">Revenue Diagnostic</a><a href="service-revops.html">RevOps</a><a href="service-paid.html">Paid Acquisition</a><a href="service-abm.html">ABM</a><a href="service-creative.html">Creative</a></div>
     <div class="footer-col"><h4>Company</h4><a href="method.html">Method</a><a href="results.html">Results</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="careers.html">Careers</a></div>
-    <div class="footer-col"><h4>Resources</h4><a href="resources.html">All Resources</a><a href="blog.html">Blog</a><a href="revenue-bytes.html">Revenue Bytes</a><a href="contact.html">Free Diagnostic</a></div>
+    <div class="footer-col"><h4>Resources</h4><a href="resources.html">All Resources</a><a href="blog.html">Blog</a><a href="revenue-bytes.html">Revenue Bytes</a><a href="contact.html#quiz">Constraint Check</a></div>
     <div class="footer-col"><h4>Get started</h4><a href="contact.html">Book a Call</a><a href="pricing.html">See Pricing</a><a href="mailto:hello@evron.marketing">hello@evron.marketing</a></div>
   </div>
   <div class="footer-bottom">
-    <span>&copy; 2025 Evron. Austin, TX. evron.marketing</span>
+    <span>&copy; 2026 Evron. Austin, TX. evron.marketing</span>
     <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="careers.html">Careers</a></div>
   </div>
 </footer>
@@ -839,6 +795,7 @@ if (qbody) {
   };
   let qIndex = 0;
   const scores = {};
+  const answers = [];
   const qbar = document.getElementById('qbar');
   const qcount = document.getElementById('qcount');
 
@@ -857,12 +814,13 @@ if (qbody) {
     qbody.querySelectorAll('.q-opt').forEach(btn => {
       btn.addEventListener('click', () => {
         scores[btn.dataset.c] = (scores[btn.dataset.c] || 0) + 1;
+        answers[qIndex] = btn.textContent.slice(1);
         qIndex++;
         if (qIndex < QUESTIONS.length) renderQuestion(); else renderResult();
       });
     });
     const back = document.getElementById('qback');
-    if (back) back.addEventListener('click', () => { qIndex--; renderQuestion(); });
+    if (back) back.addEventListener('click', () => { qIndex--; const prev = QUESTIONS[qIndex].opts.find(o => o.t === answers[qIndex]); if (prev) scores[prev.c]--; answers.length = qIndex; renderQuestion(); });
   }
   function renderResult() {
     qbar.style.width = '100%'; qcount.textContent = 'RESULT';
@@ -876,25 +834,30 @@ if (qbody) {
         '<div class="rname">' + r.name + '</div>' +
         '<div class="rdesc">' + r.desc + '</div>' +
         '<div class="q-capture">' +
-          '<p>Want the full breakdown? We will run a free 45-minute diagnostic on your actual funnel and confirm whether ' + r.name.toLowerCase() + ' is really your bottleneck.</p>' +
-          '<form class="q-form" id="qform" action="https://formspree.io/f/your-form-id" method="POST">' +
-            '<input type="hidden" name="constraint" value="' + r.name + '">' +
-            '<input type="email" name="email" placeholder="you@company.com" required>' +
-            '<button type="submit">Get my diagnostic</button>' +
+          '<p>Want the full breakdown on ' + r.name.toLowerCase() + '? Drop your work email and we will send it, along with the Evron newsletter.</p>' +
+          '<form class="q-form" id="qform">' +
+                        '<input type="email" name="email" placeholder="you@company.com" required>' +
+            '<button type="submit">Send my breakdown</button>' +
           '</form>' +
-          '<div class="q-thanks" id="qthanks">Got it. We will be in touch within one business day.</div>' +
+          '<div class="q-thanks" id="qthanks">Got it. Your full breakdown will be in your inbox within one business day.</div>' +
         '</div>' +
-        '<button class="q-restart" id="qrestart">↺ Retake the diagnostic</button>' +
+        '<p style="margin:18px 0 0;font-size:12px;color:var(--muted-2)">Want to talk it through? <a href="https://calendly.com/sales-evron/strategy" target="_blank" rel="noopener" style="color:var(--accent)">Book a strategy call</a></p>' +
+        '<button class="q-restart" id="qrestart">↺ Retake the check</button>' +
       '</div>';
-    document.getElementById('qrestart').addEventListener('click', () => { qIndex = 0; for (const k in scores) delete scores[k]; renderQuestion(); });
+    document.getElementById('qrestart').addEventListener('click', () => { qIndex = 0; for (const k in scores) delete scores[k]; answers.length = 0; renderQuestion(); });
     const form = document.getElementById('qform');
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const action = form.getAttribute('action');
-      if (action.includes('your-form-id')) { form.style.display='none'; document.getElementById('qthanks').style.display='block'; return; }
-      fetch(action, { method:'POST', body:new FormData(form), headers:{ 'Accept':'application/json' } })
-        .then(() => { form.style.display='none'; document.getElementById('qthanks').style.display='block'; })
-        .catch(() => { form.style.display='none'; document.getElementById('qthanks').style.display='block'; });
+      const thanks = document.getElementById('qthanks');
+      const btn = form.querySelector('button'); btn.disabled = true;
+      window.evronSubmit('quiz', {
+        email: form.email.value,
+        quiz_primary_constraint: top,
+        quiz_answers: answers.map((a, i) => (i + 1) + '. ' + QUESTIONS[i].q + ' → ' + a).join('\n'),
+        newsletter_source: 'quiz'
+      }, { subscribe: true })
+        .then(() => { form.style.display='none'; thanks.style.display='block'; })
+        .catch(() => { btn.disabled = false; thanks.innerHTML = 'That didn\'t go through. Email <a href="mailto:hello@evron.marketing">hello@evron.marketing</a> and we\'ll get you the breakdown.'; thanks.style.display='block'; });
     });
   }
   renderQuestion();
