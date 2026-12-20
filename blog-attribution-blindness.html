@@ -41,7 +41,7 @@ html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
   --border:#211f17; --border-2:#2c2a1f;
   --accent:#F5930A; --accent-2:#FFBE4D; --accent-deep:#c9760a;
   --accent-dim:rgba(245,147,10,0.10); --accent-glow:rgba(245,147,10,0.06);
-  --white:#f6f4ee; --muted:#56534a; --muted-2:#807c70; --maxw:1240px;
+  --white:#f6f4ee; --muted:#6E6A5E; --muted-2:#807c70; --maxw:1240px;
 }
 body { background:var(--bg); color:var(--white); font-family:'DM Mono',monospace; font-size:14px; line-height:1.7; overflow-x:hidden; position:relative; }
 body::after { content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
@@ -585,6 +585,28 @@ body { background-image:linear-gradient(90deg,transparent calc(25% - 1px),rgba(3
 <!-- HubSpot tracking (portal 248238676) -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/248238676.js"></script>
 <script defer src="js/evron-capture.js"></script>
+<style id="polish-2026-12">
+/* Dec 2026 polish: mobile header, stat strip, hero subline, label contrast */
+.hx-h1-sub{font-size:clamp(17px,2.1vw,30px);white-space:nowrap}
+@media (max-width:560px){
+  nav{gap:12px}
+  .nav-logo .wm{white-space:nowrap}
+  .nav-cta{margin-left:auto;padding:9px 12px;font-size:10px;letter-spacing:.08em;white-space:nowrap}
+  .hx-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hx-stat{min-width:0}
+  .hx-stat .n{font-size:clamp(22px,6.4vw,34px);white-space:nowrap}
+  .svc-block,.svc-block.rev{grid-template-columns:minmax(0,1fr)}
+  .svc-info,.svc-list{padding:32px 22px;min-width:0}
+  .svc-info h3{overflow-wrap:anywhere}
+  .hx-stat .c{overflow-wrap:anywhere}
+  .hx-h1-sub{font-size:4.2vw;gap:10px}
+  .hx-h1-sub::before{width:20px}
+}
+@media (max-width:400px){
+  .nav-cta{padding:8px 10px;letter-spacing:.04em}
+  .final h2{font-size:34px}
+}
+</style>
 </head>
 <body>
 <nav id="nav" class="solid">
