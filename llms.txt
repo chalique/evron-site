@@ -8,6 +8,7 @@
 - Method: the Revenue Engineering Model, six phases: Uncover, Develop, Activate, Indicate, Validate, Integrate.
 - Each account is run by a dedicated senior pod: a strategist, a paid media manager, and a creative director.
 - Senior operators own diagnosis, strategy, and the outcome; AI and automation workflows handle production work such as creative variants, testing, data pulls, and reporting. Clients pay for judgment and outcomes, not hours.
+- Add-on: GTM Systems & Agents. Evron designs, builds, and maintains AI agents and automation workflows inside a client's go-to-market (account research and enrichment, routing, CRM hygiene, pipeline and deal-risk alerts, automated reporting), always built on the RevOps foundation and scoped on the strategy call.
 
 ## Pricing
 - Retainer starting at $12k per month, scoped across RevOps, Paid Acquisition, and Creative. Ad spend is separate.
@@ -27,10 +28,12 @@
 - [What is revenue marketing?](https://evron.marketing/what-is-revenue-marketing.html): definition, comparison with demand generation, FAQ
 - [Services](https://evron.marketing/services.html)
 - [Revenue Diagnostic](https://evron.marketing/service-diagnostic.html)
+- [GTM Systems & Agents](https://evron.marketing/service-gtm-systems.html): AI agents and automation on a clean RevOps foundation
 - [Pricing](https://evron.marketing/pricing.html)
 - [Method](https://evron.marketing/method.html)
 - [Results and case studies](https://evron.marketing/results.html)
 - [Blog](https://evron.marketing/blog.html)
+- [AI won't fix your revenue system. It will expose it.](https://evron.marketing/blog-ai-exposes-your-revenue-system.html)
 - [Revenue Bytes podcast](https://evron.marketing/revenue-bytes.html)
 - [Book a strategy call](https://evron.marketing/contact.html)
 
