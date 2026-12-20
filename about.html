@@ -589,6 +589,11 @@ body { background-image:linear-gradient(90deg,transparent calc(25% - 1px),rgba(3
   .hx-h1-sub{font-size:4.2vw;gap:10px}
   .hx-h1-sub::before{width:20px}
 }
+@media (max-width:980px){
+  .nav-links.open{max-height:calc(100vh - 66px);max-height:calc(100dvh - 66px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .nav-links .nav-dd-menu a{padding:11px 20px}
+  .nav-links .nav-dd-menu a small{display:none}
+}
 @media (max-width:400px){
   .nav-cta{padding:8px 10px;letter-spacing:.04em}
   .final h2{font-size:34px}
