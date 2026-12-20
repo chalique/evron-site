@@ -7,6 +7,7 @@
 - Every engagement starts with a Revenue Diagnostic using the Growth Constraint Engine, which scores seven categories: acquisition, conversion, qualification, velocity, retention, expansion, and attribution.
 - Method: the Revenue Engineering Model, six phases: Uncover, Develop, Activate, Indicate, Validate, Integrate.
 - Each account is run by a dedicated senior pod: a strategist, a paid media manager, and a creative director.
+- Senior operators own diagnosis, strategy, and the outcome; AI and automation workflows handle production work such as creative variants, testing, data pulls, and reporting. Clients pay for judgment and outcomes, not hours.
 
 ## Pricing
 - Retainer starting at $12k per month, scoped across RevOps, Paid Acquisition, and Creative. Ad spend is separate.
